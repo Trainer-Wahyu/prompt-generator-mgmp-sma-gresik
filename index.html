@@ -8,24 +8,49 @@
 </head>
 <body>
 
-  <!-- LAYAR LOGIN (MUNCUL SEBELUM TERVERIFIKASI) -->
+  <!-- LAYAR LOGIN & REGISTRASI PENGGUNA -->
   <div id="authGateOverlay" class="auth-gate">
     <div class="auth-card">
       <div class="auth-logo">GP</div>
       <h2>Portal Generator Prompt Edukasi</h2>
-      <p>Akses khusus guru terdaftar. Silakan masuk menggunakan akun yang telah diberikan oleh Admin.</p>
+      <p>Akses khusus guru terdaftar. Masuk dengan akun aktif atau ajukan pendaftaran baru.</p>
 
-      <div class="field">
-        <label for="gateUser">Username / Email</label>
-        <input type="text" id="gateUser" placeholder="Masukkan username Anda" autocomplete="username" />
+      <!-- Tab Switcher Masuk / Daftar -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:4px; border-radius:10px; margin-bottom:16px;">
+        <button type="button" id="tabGateLogin" class="btn btn-sm" style="background:#fff; color:#4f46e5; box-shadow:0 1px 3px rgba(0,0,0,0.08);">Masuk</button>
+        <button type="button" id="tabGateRegister" class="btn btn-sm" style="background:transparent; color:#64748b;">Daftar Akun</button>
       </div>
 
-      <div class="field">
-        <label for="gatePass">Password</label>
-        <input type="password" id="gatePass" placeholder="••••••••" autocomplete="current-password" />
+      <!-- FORM LOGIN -->
+      <div id="formGateLogin">
+        <div class="field">
+          <label for="gateUser">Username / Email</label>
+          <input type="text" id="gateUser" placeholder="Masukkan username Anda" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="gatePass">Password</label>
+          <input type="password" id="gatePass" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button type="button" id="gateSubmit" class="btn btn-primary" style="width:100%; padding:11px;">Masuk ke Generator</button>
       </div>
 
-      <button type="button" id="gateSubmit" class="btn btn-primary" style="width:100%; padding:11px;">Masuk ke Generator</button>
+      <!-- FORM REGISTRASI BARU -->
+      <div id="formGateRegister" style="display:none;">
+        <div class="field">
+          <label for="regNama">Nama Lengkap &amp; Gelar</label>
+          <input type="text" id="regNama" placeholder="Contoh: Budi Santoso, S.Pd." />
+        </div>
+        <div class="field">
+          <label for="regUser">Buat Username / Email</label>
+          <input type="text" id="regUser" placeholder="Contoh: budi.guru (tanpa spasi)" />
+        </div>
+        <div class="field">
+          <label for="regPass">Buat Password (Min. 4 karakter)</label>
+          <input type="password" id="regPass" placeholder="••••••••" />
+        </div>
+        <button type="button" id="regSubmit" class="btn btn-primary" style="width:100%; padding:11px;">Ajukan Pendaftaran</button>
+      </div>
+
       <div id="gateMsg" class="auth-msg"></div>
     </div>
   </div>
