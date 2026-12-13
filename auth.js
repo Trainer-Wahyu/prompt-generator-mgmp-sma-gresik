@@ -2,7 +2,7 @@
    GERBANG AUTENTIKASI, DETEKSI LOKASI, & PEMBATASAN GAWAI (DEVICE LOCK)
    ========================================================================= */
 
-const AUTH_SCRIPT_URL = "GANTI_DENGAN_URL_APPS_SCRIPT_ANDA";
+const AUTH_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW0Sz6uvWY-CQLUfB_HMoHsJ0-v1631gYI3m-SyidIWw_eB6WPn6zm0VWLZ7DRMLbRtA/exec";
 window.PROTECTED_ENGINE = null;
 
 (function initAuthGate() {
