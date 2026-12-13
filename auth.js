@@ -1,5 +1,5 @@
 /* =========================================================================
-   GERBANG AUTENTIKASI, DETEKSI LOKASI, & PEMBATASAN GAWAI (DEVICE LOCK)
+   GERBANG AUTENTIKASI, REGISTRASI PENGGUNA, DETEKSI LOKASI, & DEVICE LOCK
    ========================================================================= */
 
 const AUTH_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW0Sz6uvWY-CQLUfB_HMoHsJ0-v1631gYI3m-SyidIWw_eB6WPn6zm0VWLZ7DRMLbRtA/exec";
@@ -9,7 +9,6 @@ window.PROTECTED_ENGINE = null;
   const USER_TOKEN_KEY = "gp_edu_user_session_v2";
   const DEVICE_ID_KEY = "gp_edu_device_fingerprint_v1";
 
-  // 1. Buat atau ambil ID unik gawai yang tersimpan permanen di peramban ini
   function getOrCreateDeviceId() {
     try {
       let id = localStorage.getItem(DEVICE_ID_KEY);
@@ -29,7 +28,6 @@ window.PROTECTED_ENGINE = null;
     }
   }
 
-  // 2. Deteksi jenis perangkat & browser secara ringkas untuk laporan Admin
   function getDeviceLabel() {
     const ua = navigator.userAgent;
     let os = "Perangkat Lain";
@@ -49,7 +47,6 @@ window.PROTECTED_ENGINE = null;
     return `${os} (${browser})`;
   }
 
-  // 3. Ambil koordinat GPS (dengan batas waktu 4 detik + cadangan zona waktu)
   function getCurrentPositionText() {
     return new Promise((resolve) => {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Zona Waktu Tidak Diketahui";
@@ -119,11 +116,48 @@ window.PROTECTED_ENGINE = null;
   }
 
   window.addEventListener("DOMContentLoaded", async () => {
+    const tabLogin = document.getElementById("tabGateLogin");
+    const tabRegister = document.getElementById("tabGateRegister");
+    const formLogin = document.getElementById("formGateLogin");
+    const formRegister = document.getElementById("formGateRegister");
+
     const gateUser = document.getElementById("gateUser");
     const gatePass = document.getElementById("gatePass");
     const gateSubmit = document.getElementById("gateSubmit");
+
+    const regNama = document.getElementById("regNama");
+    const regUser = document.getElementById("regUser");
+    const regPass = document.getElementById("regPass");
+    const regSubmit = document.getElementById("regSubmit");
+
     const gateMsg = document.getElementById("gateMsg");
 
+    // Switch Tab Masuk <-> Daftar
+    tabLogin.addEventListener("click", () => {
+      formLogin.style.display = "block";
+      formRegister.style.display = "none";
+      tabLogin.style.background = "#fff";
+      tabLogin.style.color = "#4f46e5";
+      tabLogin.style.boxShadow = "0 1px 3px rgba(0,0,0,0.08)";
+      tabRegister.style.background = "transparent";
+      tabRegister.style.color = "#64748b";
+      tabRegister.style.boxShadow = "none";
+      gateMsg.textContent = "";
+    });
+
+    tabRegister.addEventListener("click", () => {
+      formLogin.style.display = "none";
+      formRegister.style.display = "block";
+      tabRegister.style.background = "#fff";
+      tabRegister.style.color = "#4f46e5";
+      tabRegister.style.boxShadow = "0 1px 3px rgba(0,0,0,0.08)";
+      tabLogin.style.background = "transparent";
+      tabLogin.style.color = "#64748b";
+      tabLogin.style.boxShadow = "none";
+      gateMsg.textContent = "";
+    });
+
+    // Cek sesi tersimpan
     const savedToken = sessionStorage.getItem(USER_TOKEN_KEY);
     if (savedToken) {
       gateMsg.style.color = "#475569";
@@ -137,6 +171,7 @@ window.PROTECTED_ENGINE = null;
       gateMsg.textContent = "";
     }
 
+    // Proses Login
     async function handleLoginSubmit() {
       const username = gateUser.value.trim();
       const password = gatePass.value.trim();
@@ -178,9 +213,53 @@ window.PROTECTED_ENGINE = null;
       }
     }
 
+    // Proses Pendaftaran Mandiri
+    async function handleRegisterSubmit() {
+      const nama = regNama.value.trim();
+      const username = regUser.value.trim();
+      const password = regPass.value.trim();
+
+      if (!nama || !username || password.length < 4) {
+        gateMsg.style.color = "#dc2626";
+        gateMsg.textContent = "Isi nama lengkap, username, dan password minimal 4 karakter.";
+        return;
+      }
+
+      regSubmit.disabled = true;
+      regSubmit.textContent = "Mendaftarkan...";
+      gateMsg.style.color = "#475569";
+      gateMsg.textContent = "Mengirim permohonan pendaftaran...";
+
+      const res = await postAuth({
+        action: "register",
+        nama,
+        username,
+        password
+      });
+
+      regSubmit.disabled = false;
+      regSubmit.textContent = "Ajukan Pendaftaran";
+
+      if (res.ok) {
+        gateMsg.style.color = "#059669";
+        gateMsg.textContent = res.message;
+        regNama.value = "";
+        regUser.value = "";
+        regPass.value = "";
+      } else {
+        gateMsg.style.color = "#dc2626";
+        gateMsg.textContent = res.message || "Pendaftaran gagal.";
+      }
+    }
+
     gateSubmit.addEventListener("click", handleLoginSubmit);
     gatePass.addEventListener("keydown", (e) => {
       if (e.key === "Enter") handleLoginSubmit();
+    });
+
+    regSubmit.addEventListener("click", handleRegisterSubmit);
+    regPass.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleRegisterSubmit();
     });
   });
 })();
