@@ -76,6 +76,27 @@ body {
   margin-bottom: 18px;
 }
 
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.auth-tab-active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.auth-tab-inactive {
+  background: transparent;
+  color: #64748b;
+}
+
 .auth-msg {
   margin-top: 10px;
   font-size: 0.82rem;
@@ -217,7 +238,7 @@ body {
   display: block;
 }
 
-/* Kotak Input Manual */
+/* Kotak Input Manual (Muncul saat opsi Manual dipilih) */
 .manual-box {
   display: none;
   margin-top: 12px;
@@ -242,7 +263,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Generator Type Selector */
+/* Generator Type Selector (4 Cards: 3 Preset + 1 Manual) */
 .gen-type-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -312,7 +333,7 @@ body {
   line-height: 1.35;
 }
 
-/* Jenjang Selector */
+/* Jenjang Selector (5 Kolom: SD, SMP, SMA, SMK, Lainnya) */
 .stage-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
