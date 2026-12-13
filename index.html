@@ -8,7 +8,7 @@
 </head>
 <body>
 
-  <!-- LAYAR LOGIN & REGISTRASI PENGGUNA  -->
+  <!-- LAYAR LOGIN & REGISTRASI PENGGUNA -->
   <div id="authGateOverlay" class="auth-gate">
     <div class="auth-card">
       <div class="auth-logo">GP</div>
@@ -54,7 +54,7 @@
     </div>
   </div>
 
-  <!-- APLIKASI UTAMA (AKTIF SETELAH LOGIN TERVERIFIKASI) -->
+  <!-- APLIKASI UTAMA -->
   <div id="appRoot" style="display: none;">
     <header class="topbar">
       <div class="topbar-inner">
@@ -62,10 +62,11 @@
           <div class="brand-icon">GP</div>
           <div>
             <h1>Generator Prompt Media Pembelajaran Interaktif</h1>
-            <p>Pilih rekomendasi atau isi manual &bull; Rakit prompt presisi &bull; Siap semat di Google Sites</p>
+            <p>Rakit prompt bervariasi &amp; presisi per jenjang &bull; Siap semat di Google Sites</p>
           </div>
         </div>
         <div class="topbar-actions" id="topbarActions">
+          <button type="button" class="btn btn-soft btn-sm" id="btnRandomLayout">Acak Gaya Tata Letak</button>
           <button type="button" class="btn btn-soft btn-sm" id="btnLoadPreset">Isi Contoh Otomatis</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnResetForm">Reset Form</button>
         </div>
@@ -73,7 +74,7 @@
     </header>
 
     <main class="container">
-      <!-- KOLOM KIRI: FORMULIR ADAPTIF + OPSI MANUAL -->
+      <!-- KOLOM KIRI: FORMULIR ADAPTIF -->
       <section>
         <!-- LANGKAH 1: JENIS GENERATOR -->
         <div class="card highlight-card">
@@ -88,10 +89,10 @@
           </div>
         </div>
 
-        <!-- LANGKAH 2: JENJANG & KELAS -->
+        <!-- LANGKAH 2: JENJANG, KELAS & TEMA VISUAL -->
         <div class="card">
           <div class="section-title">
-            <span><span class="step-badge">2</span>Pilih Jenjang &amp; Kelas</span>
+            <span><span class="step-badge">2</span>Pilih Jenjang, Kelas &amp; Tema Visual</span>
           </div>
 
           <span class="sub-label">Jenjang Pendidikan</span>
@@ -110,7 +111,10 @@
             <input type="text" id="customGradeInput" placeholder="Contoh: Kelas 8 Akselerasi, Fase F Lanjutan, atau Tingkat Dasar" />
           </div>
 
-          <div id="levelBadge" class="info-box"></div>
+          <div id="levelBadge" class="info-box" style="margin-bottom: 16px;"></div>
+
+          <span class="sub-label">Atmosfer &amp; Tema Visual Antarmuka (Otomatis Menyesuaikan Jenjang)</span>
+          <div id="themeGrid" class="theme-grid"></div>
         </div>
 
         <!-- LANGKAH 3: MATA PELAJARAN -->
@@ -124,14 +128,13 @@
           <div id="customSubjectWrap" class="manual-box">
             <label for="customSubjectInput" id="customSubjectLabel">Tulis Nama Mata Pelajaran / Konsentrasi Keahlian</label>
             <input type="text" id="customSubjectInput" placeholder="Contoh: Bahasa Daerah, Antropologi, Akuntansi Keuangan, atau Teknik Otomotif" />
-            <div class="hint">Isian ini akan menggantikan nama mata pelajaran di dalam struktur prompt.</div>
           </div>
         </div>
 
-        <!-- LANGKAH 4: TOPIK & TUJUAN -->
+        <!-- LANGKAH 4: TOPIK, TUJUAN & KONTEN GURU -->
         <div class="card">
           <div class="section-title">
-            <span><span class="step-badge">4</span>Topik &amp; Tujuan Pembelajaran</span>
+            <span><span class="step-badge">4</span>Topik, Tujuan &amp; Konten/Soal Guru</span>
             <button type="button" class="btn btn-soft btn-sm" id="btnLoadPresetInline">Isi Contoh Cepat</button>
           </div>
 
@@ -144,9 +147,14 @@
             <label for="objectiveInput">Tujuan Pembelajaran</label>
             <textarea id="objectiveInput" placeholder="Contoh: Siswa mampu menganalisis..."></textarea>
           </div>
+
+          <div class="field">
+            <label for="customContentInput">Tempel Teks Bacaan / Daftar Soal Sendiri (Opsional)</label>
+            <textarea id="customContentInput" placeholder="Kosongkan jika ingin AI membuatkan soal/bacaan otomatis, atau tempel daftar soal/wacana milik Anda di sini agar dimasukkan persis ke dalam media."></textarea>
+          </div>
         </div>
 
-        <!-- LANGKAH 5: MEKANIKA & FORMAT (DENGAN OPSI MANUAL) -->
+        <!-- LANGKAH 5: MEKANIKA, EVALUASI & FORMAT -->
         <div class="card">
           <div class="section-title">
             <span id="step5Title"><span class="step-badge">5</span>Spesifikasi Interaktivitas &amp; Format</span>
@@ -165,13 +173,18 @@
             <textarea id="mechanicDetail" placeholder="Tuliskan rentang angka, daftar objek, atau aturan khusus yang diinginkan..."></textarea>
           </div>
 
+          <div id="evalTypeWrap" style="margin-top: 18px;">
+            <span class="sub-label">Bentuk Tantangan / Evaluasi Akhir</span>
+            <div id="evalTypeGrid" class="option-grid"></div>
+          </div>
+
           <div style="margin-top: 18px;">
             <span class="sub-label" id="subOptionLabel">Format Struktur Alur Belajar</span>
             <div id="subOptionGrid" class="option-grid"></div>
 
             <div id="customSubOptionWrap" class="manual-box">
               <label for="customSubOptionInput">Jelaskan Format Tata Letak / Alur Belajar Manual Anda</label>
-              <textarea id="customSubOptionInput" placeholder="Contoh: Layar dibagi atas-bawah; bagian atas menampilkan video/ilustrasi utama, bagian bawah berisi 5 kartu soal interaktif berurutan."></textarea>
+              <textarea id="customSubOptionInput" placeholder="Contoh: Layar dibagi atas-bawah; bagian atas menampilkan ilustrasi utama, bagian bawah berisi 5 kartu soal interaktif berurutan."></textarea>
             </div>
           </div>
         </div>
@@ -209,7 +222,6 @@
 
           <div id="activeChips" class="active-chips"></div>
 
-          <!-- Meteran Presisi -->
           <div class="meter-wrap">
             <div class="meter-head">
               <span>Skor Presisi Prompt</span>
@@ -221,7 +233,6 @@
             <div id="precisionTip" class="meter-tip"></div>
           </div>
 
-          <!-- Mode Prompting -->
           <div class="mode-switch">
             <button type="button" class="mode-btn active" data-mode="single">Mode 1-Klik Lengkap</button>
             <button type="button" class="mode-btn" data-mode="iterative">Mode 3 Putaran (Anti-Terpotong)</button>
@@ -249,7 +260,6 @@
           </div>
         </div>
 
-        <!-- Riwayat Prompt Lokal -->
         <div class="card">
           <div class="section-title">
             <span>Riwayat Prompt Tersimpan</span>
