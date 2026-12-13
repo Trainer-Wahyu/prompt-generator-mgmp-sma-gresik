@@ -443,6 +443,75 @@ body {
   color: #312e81;
 }
 
+/* Visual Theme Selector Grid */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .theme-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 440px) {
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.theme-card {
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 10px;
+  padding: 9px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.theme-card:hover {
+  border-color: #a5b4fc;
+  background: #fff;
+}
+
+.theme-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
+}
+
+.theme-swatch {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.theme-swatch i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.theme-card strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.theme-card span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
 /* Subject Grid */
 .subject-grid {
   display: grid;
@@ -754,7 +823,7 @@ textarea {
 }
 
 .chip {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 99px;
@@ -767,6 +836,12 @@ textarea {
   background: #0f172a;
   color: #fff;
   border-color: #0f172a;
+}
+
+.chip-accent {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
 }
 
 /* Precision Meter */
