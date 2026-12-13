@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub Generator Prompt Media Pembelajaran Interaktif</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LAYAR LOGIN (MUNCUL SEBELUM TERVERIFIKASI) -->
+  <div id="authGateOverlay" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-logo">GP</div>
+      <h2>Portal Generator Prompt Edukasi</h2>
+      <p>Akses khusus guru terdaftar. Silakan masuk menggunakan akun yang telah diberikan oleh Admin.</p>
+
+      <div class="field">
+        <label for="gateUser">Username / Email</label>
+        <input type="text" id="gateUser" placeholder="Masukkan username Anda" autocomplete="username" />
+      </div>
+
+      <div class="field">
+        <label for="gatePass">Password</label>
+        <input type="password" id="gatePass" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <button type="button" id="gateSubmit" class="btn btn-primary" style="width:100%; padding:11px;">Masuk ke Generator</button>
+      <div id="gateMsg" class="auth-msg"></div>
+    </div>
+  </div>
+
+  <!-- APLIKASI UTAMA (TERKUNCI HINGGA LOGIN SAH) -->
+  <div id="appRoot" style="display: none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon">GP</div>
+          <div>
+            <h1>Generator Prompt Media Pembelajaran Interaktif</h1>
+            <p>Pilih rekomendasi atau isi manual &bull; Rakit prompt presisi &bull; Siap semat di Google Sites</p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="topbarActions">
+          <button type="button" class="btn btn-soft btn-sm" id="btnLoadPreset">Isi Contoh Otomatis</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnResetForm">Reset Form</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KOLOM KIRI: FORMULIR ADAPTIF + OPSI MANUAL -->
+      <section>
+        <!-- LANGKAH 1: JENIS GENERATOR -->
+        <div class="card highlight-card">
+          <div class="section-title">
+            <span><span class="step-badge">1</span>Pilih Jenis Generator Media</span>
+          </div>
+          <div id="generatorTypeGrid" class="gen-type-grid"></div>
+
+          <div id="customGenWrap" class="manual-box">
+            <label for="customGenInput">Tulis Jenis Media yang Diinginkan (Manual)</label>
+            <input type="text" id="customGenInput" placeholder="Contoh: Modul Praktikum Interaktif + Kuis Refleksi Mandiri" />
+          </div>
+        </div>
+
+        <!-- LANGKAH 2: JENJANG & KELAS -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-badge">2</span>Pilih Jenjang &amp; Kelas</span>
+          </div>
+
+          <span class="sub-label">Jenjang Pendidikan</span>
+          <div id="stageGrid" class="stage-grid"></div>
+
+          <div id="customStageWrap" class="manual-box" style="margin-bottom: 14px;">
+            <label for="customStageInput">Nama Jenjang / Sasaran Peserta Didik (Manual)</label>
+            <input type="text" id="customStageInput" placeholder="Contoh: PAUD / TK B, Mahasiswa Semester 1, atau Peserta Pelatihan" />
+          </div>
+
+          <span class="sub-label">Pilih Kelas / Fase</span>
+          <div id="gradePills" class="grade-pills"></div>
+
+          <div id="customGradeWrap" class="manual-box" style="margin-bottom: 12px;">
+            <label for="customGradeInput">Tulis Kelas / Fase / Tingkat Secara Manual</label>
+            <input type="text" id="customGradeInput" placeholder="Contoh: Kelas 8 Akselerasi, Fase F Lanjutan, atau Tingkat Dasar" />
+          </div>
+
+          <div id="levelBadge" class="info-box"></div>
+        </div>
+
+        <!-- LANGKAH 3: MATA PELAJARAN -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-badge">3</span>Pilih Mata Pelajaran</span>
+            <span id="subjectStageTag" class="stage-tag">Kurikulum SMA</span>
+          </div>
+          <div id="subjectGrid" class="subject-grid"></div>
+
+          <div id="customSubjectWrap" class="manual-box">
+            <label for="customSubjectInput" id="customSubjectLabel">Tulis Nama Mata Pelajaran / Konsentrasi Keahlian</label>
+            <input type="text" id="customSubjectInput" placeholder="Contoh: Bahasa Daerah, Antropologi, Akuntansi Keuangan, atau Teknik Otomotif" />
+            <div class="hint">Isian ini akan menggantikan nama mata pelajaran di dalam struktur prompt.</div>
+          </div>
+        </div>
+
+        <!-- LANGKAH 4: TOPIK & TUJUAN -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-badge">4</span>Topik &amp; Tujuan Pembelajaran</span>
+            <button type="button" class="btn btn-soft btn-sm" id="btnLoadPresetInline">Isi Contoh Cepat</button>
+          </div>
+
+          <div class="field">
+            <label for="topicInput">Topik / Judul Materi</label>
+            <input type="text" id="topicInput" placeholder="Ketik topik materi yang akan diajarkan..." />
+          </div>
+
+          <div class="field">
+            <label for="objectiveInput">Tujuan Pembelajaran</label>
+            <textarea id="objectiveInput" placeholder="Contoh: Siswa mampu menganalisis..."></textarea>
+          </div>
+        </div>
+
+        <!-- LANGKAH 5: MEKANIKA & FORMAT (DENGAN OPSI MANUAL) -->
+        <div class="card">
+          <div class="section-title">
+            <span id="step5Title"><span class="step-badge">5</span>Spesifikasi Interaktivitas &amp; Format</span>
+          </div>
+
+          <span class="sub-label" id="mechanicSubLabel">Pilih Bentuk Interaktivitas</span>
+          <div id="mechanicGrid" class="option-grid"></div>
+
+          <div id="customMechanicWrap" class="manual-box">
+            <label for="customMechanicInput">Jelaskan Bentuk Interaktivitas / Permainan Manual Anda</label>
+            <textarea id="customMechanicInput" placeholder="Contoh: Siswa menyusun potongan puzzle peta wilayah, lalu muncul pertanyaan saat tiap potongan terpasang."></textarea>
+          </div>
+
+          <div class="field" style="margin-top: 14px;">
+            <label for="mechanicDetail" id="detailLabel">Detail Variabel / Objek / Aturan Main (Opsional namun Disarankan)</label>
+            <textarea id="mechanicDetail" placeholder="Tuliskan rentang angka, daftar objek, atau aturan khusus yang diinginkan..."></textarea>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <span class="sub-label" id="subOptionLabel">Format Struktur Alur Belajar</span>
+            <div id="subOptionGrid" class="option-grid"></div>
+
+            <div id="customSubOptionWrap" class="manual-box">
+              <label for="customSubOptionInput">Jelaskan Format Tata Letak / Alur Belajar Manual Anda</label>
+              <textarea id="customSubOptionInput" placeholder="Contoh: Layar dibagi atas-bawah; bagian atas menampilkan ilustrasi utama, bagian bawah berisi 5 kartu soal interaktif berurutan."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- LANGKAH 6: PENGAMAN PRESISI & FITUR PENDUKUNG -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-badge">6</span>Kunci Materi &amp; Fitur Pendukung Google Sites</span>
+          </div>
+
+          <div class="field">
+            <label for="misconceptionInput">Kunci Materi / Miskonsepsi yang Harus Dihindari (Opsional)</label>
+            <textarea id="misconceptionInput" placeholder="Contoh: Pastikan rumus baku, urutan rukun, atau konsep kunci tertentu tidak keliru..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Fitur Tambahan (Otomatis Aman untuk Embed HTML Google Sites)</label>
+            <div id="featureToggles" class="toggle-list"></div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="customFeatureInput">Instruksi Fitur / Aturan Tambahan Manual (Opsional)</label>
+            <input type="text" id="customFeatureInput" placeholder="Contoh: Gunakan nuansa warna hijau pastel dan sertakan tombol cetak/reset di pojok kanan." />
+          </div>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN: PRATINJAU PROMPT & RIWAYAT -->
+      <aside class="preview-col">
+        <div class="card">
+          <div class="section-title">
+            <span>Hasil Prompt Siap Pakai</span>
+            <span id="charCount" class="char-count">0 karakter</span>
+          </div>
+
+          <div id="activeChips" class="active-chips"></div>
+
+          <!-- Meteran Presisi -->
+          <div class="meter-wrap">
+            <div class="meter-head">
+              <span>Skor Presisi Prompt</span>
+              <span id="precisionScoreText">0%</span>
+            </div>
+            <div class="meter-bar">
+              <div id="precisionBarFill" class="meter-fill"></div>
+            </div>
+            <div id="precisionTip" class="meter-tip"></div>
+          </div>
+
+          <!-- Mode Prompting -->
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" data-mode="single">Mode 1-Klik Lengkap</button>
+            <button type="button" class="mode-btn" data-mode="iterative">Mode 3 Putaran (Anti-Terpotong)</button>
+          </div>
+
+          <div id="iterTabs" class="iter-tabs">
+            <button type="button" class="iter-tab active" data-step="0">Putaran 1: Inti</button>
+            <button type="button" class="iter-tab" data-step="1">Putaran 2: Alur</button>
+            <button type="button" class="iter-tab" data-step="2">Putaran 3: Poles</button>
+          </div>
+
+          <textarea id="promptOutput" class="prompt-output" readonly></textarea>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btnCopyPrompt">Salin Prompt</button>
+            <button type="button" class="btn btn-outline" id="btnSaveHistory">Simpan</button>
+            <button type="button" class="btn btn-outline" id="btnDownloadTxt">Unduh .txt</button>
+          </div>
+
+          <div class="guide-steps">
+            <div><strong>Langkah Penggunaan:</strong></div>
+            <div>1. Klik <strong>Salin Prompt</strong> lalu tempel ke Gemini AI.</div>
+            <div>2. Uji hasilnya di pratinjau, lalu salin seluruh kode HTML dari Gemini.</div>
+            <div>3. Di Google Sites, pilih <em>Sematkan (Embed) &rarr; Sematkan Kode</em>, lalu tempel kodenya.</div>
+          </div>
+        </div>
+
+        <!-- Riwayat Prompt Lokal -->
+        <div class="card">
+          <div class="section-title">
+            <span>Riwayat Prompt Tersimpan</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearHistory">Hapus Semua</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <div class="hint">Belum ada prompt tersimpan di perangkat ini.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Berhasil disalin!</div>
+
+  <script src="auth.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
