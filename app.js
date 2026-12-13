@@ -6,9 +6,13 @@ const state = {
   generatorType: "simulasi",
   stage: "sma",
   gradeId: "sma10",
+  themeId: "lab_sains",
+  themeManuallySet: false,
   subject: "fisika",
   mechanicId: "simulasi_mekanika",
+  evalTypeId: "auto_eval",
   subOptionId: "alur_4_tahap",
+  layoutIndex: 0,
   promptMode: "single",
   iterStep: 0,
   featureStates: {}
@@ -20,7 +24,7 @@ if (typeof EXTRA_FEATURES !== "undefined") {
   });
 }
 
-const HISTORY_KEY = "gp_edu_manual_history_v1";
+const HISTORY_KEY = "gp_edu_enhanced_history_v1";
 
 const els = {
   generatorTypeGrid: document.getElementById("generatorTypeGrid"),
@@ -35,6 +39,7 @@ const els = {
   customGradeWrap: document.getElementById("customGradeWrap"),
   customGradeInput: document.getElementById("customGradeInput"),
   levelBadge: document.getElementById("levelBadge"),
+  themeGrid: document.getElementById("themeGrid"),
 
   subjectStageTag: document.getElementById("subjectStageTag"),
   subjectGrid: document.getElementById("subjectGrid"),
@@ -44,6 +49,7 @@ const els = {
 
   topicInput: document.getElementById("topicInput"),
   objectiveInput: document.getElementById("objectiveInput"),
+  customContentInput: document.getElementById("customContentInput"),
 
   step5Title: document.getElementById("step5Title"),
   mechanicSubLabel: document.getElementById("mechanicSubLabel"),
@@ -53,6 +59,9 @@ const els = {
 
   detailLabel: document.getElementById("detailLabel"),
   mechanicDetail: document.getElementById("mechanicDetail"),
+
+  evalTypeWrap: document.getElementById("evalTypeWrap"),
+  evalTypeGrid: document.getElementById("evalTypeGrid"),
 
   subOptionLabel: document.getElementById("subOptionLabel"),
   subOptionGrid: document.getElementById("subOptionGrid"),
@@ -71,6 +80,7 @@ const els = {
   promptOutput: document.getElementById("promptOutput"),
   charCount: document.getElementById("charCount"),
 
+  btnRandomLayout: document.getElementById("btnRandomLayout"),
   btnCopyPrompt: document.getElementById("btnCopyPrompt"),
   btnSaveHistory: document.getElementById("btnSaveHistory"),
   btnDownloadTxt: document.getElementById("btnDownloadTxt"),
@@ -83,14 +93,33 @@ const els = {
 };
 
 /* =========================================================================
-   HELPER GETTERS (MENGAKOMODASI PILIHAN PRESET MAUPUN MANUAL)
+   HELPER GETTERS & AUTO-THEME
    ========================================================================= */
+
+function suggestDefaultTheme() {
+  if (state.stage === "sd") {
+    return ["sd1", "sd2", "sd3"].includes(state.gradeId) ? "ceria_cerita" : "petualangan";
+  }
+  if (state.stage === "lainnya" && state.gradeId === "paud") {
+    return "ceria_cerita";
+  }
+  if (state.stage === "smk") {
+    return "panel_vokasi";
+  }
+  const humanities = ["bahasa_indonesia", "bahasa_inggris", "pendidikan_pancasila", "pendidikan_agama", "sosiologi"];
+  if (humanities.includes(state.subject)) {
+    return "editorial";
+  }
+  if (["ips", "sejarah", "geografi"].includes(state.subject)) {
+    return "petualangan";
+  }
+  return "lab_sains";
+}
 
 function getDisplayGenTitle() {
   const gt = GENERATOR_TYPES[state.generatorType];
   if (gt.isManual) {
-    const manual = els.customGenInput.value.trim();
-    return manual || "Media Pembelajaran Interaktif Kustom";
+    return els.customGenInput.value.trim() || "Media Pembelajaran Interaktif Kustom";
   }
   return gt.title;
 }
@@ -123,8 +152,7 @@ function getCurrentCognitiveProfile() {
 
 function getDisplaySubjectName() {
   if (state.subject === "__manual__") {
-    const manual = els.customSubjectInput.value.trim();
-    return manual || "Mata Pelajaran Manual";
+    return els.customSubjectInput.value.trim() || "Mata Pelajaran Manual";
   }
   const subj = SUBJECT_CATALOG[state.subject];
   if (subj.isCustomVocational) {
@@ -204,6 +232,31 @@ function renderGeneratorTypes() {
   els.customGenWrap.classList.toggle("show", Boolean(GENERATOR_TYPES[state.generatorType].isManual));
 }
 
+function renderThemes() {
+  if (!state.themeManuallySet) {
+    state.themeId = suggestDefaultTheme();
+  }
+  els.themeGrid.innerHTML = "";
+  Object.values(VISUAL_THEMES).forEach((th) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "theme-card" + (th.id === state.themeId ? " active" : "");
+    const dots = th.colors.map((c) => `<i style="background:${c};"></i>`).join("");
+    card.innerHTML = `
+      <div class="theme-swatch">${dots}</div>
+      <strong>${th.name}</strong>
+      <span>${th.desc}</span>
+    `;
+    card.addEventListener("click", () => {
+      state.themeId = th.id;
+      state.themeManuallySet = true;
+      renderThemes();
+      updateAll();
+    });
+    els.themeGrid.appendChild(card);
+  });
+}
+
 function renderStages() {
   els.stageGrid.innerHTML = "";
   Object.entries(STAGE_DATA).forEach(([key, item]) => {
@@ -223,6 +276,7 @@ function renderStages() {
       }
       renderStages();
       renderGrades(true);
+      renderThemes();
       renderSubjects();
       renderStep5Section();
       updateAll();
@@ -248,6 +302,7 @@ function renderGrades(applyAutoTTS = false) {
     pill.addEventListener("click", () => {
       state.gradeId = g.id;
       renderGrades(true);
+      renderThemes();
       updateAll();
     });
     els.gradePills.appendChild(pill);
@@ -301,6 +356,7 @@ function renderSubjects() {
     btn.addEventListener("click", () => {
       state.subject = key;
       renderSubjects();
+      renderThemes();
       renderStep5Section();
       updateAll();
     });
@@ -337,6 +393,31 @@ function renderSubjects() {
   }
 
   els.customSubjectWrap.classList.toggle("show", isManualSubj || isVocational);
+}
+
+function renderEvalTypes() {
+  const isGame = state.generatorType === "game";
+  els.evalTypeWrap.style.display = isGame ? "none" : "block";
+  if (isGame) return;
+
+  els.evalTypeGrid.innerHTML = "";
+  Object.values(EVALUATION_TYPES).forEach((ev) => {
+    const card = document.createElement("label");
+    card.className = "option-card" + (ev.id === state.evalTypeId ? " active" : "");
+    card.innerHTML = `
+      <input type="radio" name="evalType" value="${ev.id}" ${ev.id === state.evalTypeId ? "checked" : ""} />
+      <div>
+        <strong>${ev.label}</strong>
+        <span>${ev.desc}</span>
+      </div>
+    `;
+    card.addEventListener("click", () => {
+      state.evalTypeId = ev.id;
+      renderEvalTypes();
+      updateAll();
+    });
+    els.evalTypeGrid.appendChild(card);
+  });
 }
 
 function renderStep5Section() {
@@ -392,6 +473,8 @@ function renderStep5Section() {
   });
   els.mechanicGrid.appendChild(manualMechCard);
   els.customMechanicWrap.classList.toggle("show", state.mechanicId === "__manual__");
+
+  renderEvalTypes();
 
   const subKeys = Object.keys(gt.subOptions);
   if (state.subOptionId !== "__manual__" && !subKeys.includes(state.subOptionId)) {
@@ -457,16 +540,15 @@ function renderFeatureToggles() {
 }
 
 function renderActiveChips() {
-  const mechLabel =
-    state.mechanicId === "__manual__"
-      ? "Mekanika Manual"
-      : (getAvailableMechanics().find((m) => m.id === state.mechanicId) || getAvailableMechanics()[0]).label;
+  const themeObj = VISUAL_THEMES[state.themeId];
+  const layoutObj = LAYOUT_STYLES[state.layoutIndex];
 
   els.activeChips.innerHTML = `
     <span class="chip chip-dark">${escapeHtml(getDisplayGenTitle())}</span>
     <span class="chip">${escapeHtml(getDisplayStageAndGrade())}</span>
     <span class="chip">${escapeHtml(getDisplaySubjectName())}</span>
-    <span class="chip">${escapeHtml(mechLabel)}</span>
+    <span class="chip chip-accent">Tema: ${escapeHtml(themeObj.name)}</span>
+    <span class="chip chip-accent">Layout: ${escapeHtml(layoutObj.label)}</span>
   `;
 }
 
@@ -475,16 +557,19 @@ function renderActiveChips() {
    ========================================================================= */
 
 function getTechnicalGuardrails() {
+  const themeObj = VISUAL_THEMES[state.themeId];
+  const layoutObj = LAYOUT_STYLES[state.layoutIndex];
   const engine = window.PROTECTED_ENGINE;
-  const rules = engine && Array.isArray(engine.sandboxGuardrails)
-    ? [...engine.sandboxGuardrails]
-    : [
-        "Hasilkan dalam SATU berkas HTML tunggal mandiri (HTML, CSS, dan Vanilla JavaScript digabung) tanpa pustaka eksternal, tanpa link CDN, tanpa file gambar/audio luar.",
-        "Kunci tinggi tata letak pas satu layar (100vh) tanpa scrollbar vertikal agar tidak terjadi double-scrollbar saat disematkan di fitur 'Sematkan Kode' Google Sites, serta responsif penuh (menyamping di layar lebar/Chromebook, menumpuk rapi di layar ponsel).",
-        "Bangun seluruh ilustrasi, karakter, ikon, dan visualisasi menggunakan vektor SVG internal atau Kanvas HTML5 yang tajam dan bersih dengan palet warna cerah netral agar menyatu dengan Google Sites.",
-        "Pastikan seluruh interaksi (klik, slider, drag-and-drop) mendukung penuh Pointer/Touch Events untuk layar sentuh ponsel dengan ukuran target sentuh minimal 44x44px.",
-        "Gunakan penyimpanan memori sesi (in-memory state) dengan cadangan try-catch aman agar aplikasi tidak macet jika LocalStorage diblokir oleh sandbox iframe Google Sites."
-      ];
+
+  const rules = [
+    "Hasilkan dalam SATU berkas HTML tunggal mandiri (HTML, CSS, dan Vanilla JavaScript digabung) tanpa pustaka eksternal, tanpa link CDN, tanpa file gambar/audio luar.",
+    "Kunci tinggi tata letak pas satu layar (100vh) tanpa scrollbar vertikal agar tidak terjadi double-scrollbar saat disematkan di fitur 'Sematkan Kode' Google Sites, serta responsif penuh di laptop/Chromebook maupun layar ponsel.",
+    `Gaya Tata Letak: ${layoutObj.spec}`,
+    `Atmosfer & Tema Visual: ${themeObj.spec}`,
+    "Bangun seluruh ilustrasi, karakter, ikon, dan visualisasi menggunakan vektor SVG internal atau Kanvas HTML5 yang tajam dan bersih.",
+    "Pastikan seluruh interaksi (klik, slider, drag-and-drop) mendukung penuh Pointer/Touch Events untuk layar sentuh ponsel dengan ukuran target sentuh minimal 44x44px.",
+    "Gunakan penyimpanan memori sesi (in-memory state) dengan cadangan try-catch aman agar aplikasi tidak macet jika LocalStorage diblokir oleh sandbox iframe Google Sites."
+  ];
 
   if (state.generatorType === "game") {
     const bankRule = engine && engine.gameBankRule
@@ -513,9 +598,11 @@ function buildPromptBundle() {
   const displayGenTitle = getDisplayGenTitle();
   const fullLevelLabel = getDisplayStageAndGrade();
   const displaySubject = getDisplaySubjectName();
+  const evalObj = EVALUATION_TYPES[state.evalTypeId];
 
   const topic = els.topicInput.value.trim() || "[ISI TOPIK MATERI DI SINI]";
   const objective = els.objectiveInput.value.trim() || "[ISI TUJUAN PEMBELAJARAN DI SINI]";
+  const customContent = els.customContentInput.value.trim();
   const detail = els.mechanicDetail.value.trim();
   const misconception = els.misconceptionInput.value.trim();
   const techRules = getTechnicalGuardrails();
@@ -555,12 +642,27 @@ function buildPromptBundle() {
   const levelRulesText = profile.promptSpec.map((r) => `- ${r}`).join("\n");
   const techRulesText = techRules.map((r) => `- ${r}`).join("\n");
 
-  const mechanicBlock = [
+  const mechanicLines = [
     `SPESIFIKASI MEKANIKA UTAMA (${mechLabel}):`,
     `- Konsep Interaksi: ${mechSpec}`,
-    detail ? `- Detail Variabel / Objek / Aturan Guru: ${detail}` : `- Rancang variabel, objek visual, dan konten soal/skenario yang paling representatif untuk topik "${topic}".`,
-    misconception ? `- Akurasi Konsep & Pencegahan Miskonsepsi (WAJIB DIPATUHI): ${misconception}` : `- Pastikan seluruh rumus, fakta keilmuan, urutan prosedural, dan kunci jawaban 100% akurat sesuai kurikulum Indonesia.`
-  ].join("\n");
+    detail ? `- Detail Variabel / Objek / Aturan Guru: ${detail}` : `- Rancang variabel, objek visual, dan konten soal/skenario yang paling representatif untuk topik "${topic}".`
+  ];
+
+  if (state.generatorType !== "game") {
+    mechanicLines.push(`- Bentuk Evaluasi / Tantangan Akhir (${evalObj.label}): ${evalObj.spec}`);
+  }
+
+  if (customContent) {
+    mechanicLines.push(`- KONTEN / DAFTAR SOAL WAJIB DARI GURU (Gunakan materi/butir soal berikut secara utuh di dalam aplikasi):\n"""\n${customContent}\n"""`);
+  }
+
+  mechanicLines.push(
+    misconception
+      ? `- Akurasi Konsep & Pencegahan Miskonsepsi (WAJIB DIPATUHI): ${misconception}`
+      : `- Pastikan seluruh rumus, fakta keilmuan, urutan prosedural, dan kunci jawaban 100% akurat sesuai kurikulum Indonesia.`
+  );
+
+  const mechanicBlock = mechanicLines.join("\n");
 
   const single = [
     `Bertindaklah sebagai ahli pengembang media pembelajaran interaktif berbasis web (HTML5/SVG/JS) dan desainer instruksional profesional. Buatkan "${displayGenTitle}" yang siap langsung disematkan di fitur "Sematkan Kode" (Embed HTML) Google Sites dengan spesifikasi berikut:`,
@@ -575,7 +677,7 @@ function buildPromptBundle() {
     `STRUKTUR & FORMAT (${subOptLabel}):`,
     subOptionRulesText,
     ``,
-    `BATASAN TEKNIS SANDBOX GOOGLE SITES (WAJIB):`,
+    `BATASAN TEKNIS & VISUAL SANDBOX GOOGLE SITES (WAJIB):`,
     techRulesText,
     ``,
     `INSTRUKSI OUTPUT:`,
@@ -614,7 +716,7 @@ function buildPromptBundle() {
   ].join("\n");
 
   const p3 = [
-    `[PUTARAN 3 DARI 3 — POLES AKSESIBILITAS & KETAHANAN SANDBOX GOOGLE SITES]`,
+    `[PUTARAN 3 DARI 3 — POLES VISUAL, AKSESIBILITAS & KETAHANAN GOOGLE SITES]`,
     `Sebagai tahap penyempurnaan akhir, audit dan tingkatkan kode utuh dari Putaran 2 agar 100% tangguh saat ditempel di fitur "Sematkan Kode" (Embed HTML) Google Sites:`,
     ``,
     techRulesText,
@@ -658,13 +760,15 @@ function updatePrecisionMeter() {
   else missing.push("Tujuan Pembelajaran");
 
   if (els.mechanicDetail.value.trim().length >= 15 || (state.mechanicId === "__manual__" && els.customMechanicInput.value.trim().length >= 15)) {
-    score += 20;
+    score += 15;
   } else {
     missing.push("Detail Variabel/Aturan");
   }
 
   if (els.misconceptionInput.value.trim().length >= 10) score += 10;
   else missing.push("Kunci Materi/Miskonsepsi");
+
+  if (els.customContentInput.value.trim().length >= 15) score += 5;
 
   els.precisionScoreText.textContent = `${score}%`;
   els.precisionBarFill.style.width = `${score}%`;
@@ -696,6 +800,7 @@ function initGeneratorUI() {
   renderGeneratorTypes();
   renderStages();
   renderGrades(false);
+  renderThemes();
   renderSubjects();
   renderStep5Section();
   renderFeatureToggles();
@@ -707,7 +812,7 @@ window.updateAll = updateAll;
 window.initGeneratorUI = initGeneratorUI;
 
 /* =========================================================================
-   UTILITAS SALIN, UNDUH, PRESET, & RIWAYAT LOKAL
+   UTILITAS SALIN, UNDUH, ACAK TATA LETAK, PRESET, & RIWAYAT
    ========================================================================= */
 
 let toastTimer;
@@ -846,6 +951,7 @@ function loadPresetForCurrentSubject() {
   els.customSubjectInput,
   els.topicInput,
   els.objectiveInput,
+  els.customContentInput,
   els.customMechanicInput,
   els.mechanicDetail,
   els.customSubOptionInput,
@@ -853,6 +959,12 @@ function loadPresetForCurrentSubject() {
   els.customFeatureInput
 ].forEach((el) => {
   if (el) el.addEventListener("input", updateAll);
+});
+
+els.btnRandomLayout.addEventListener("click", () => {
+  state.layoutIndex = (state.layoutIndex + 1) % LAYOUT_STYLES.length;
+  updateAll();
+  showToast(`Gaya Tata Letak: ${LAYOUT_STYLES[state.layoutIndex].label}`);
 });
 
 document.querySelectorAll(".mode-btn").forEach((btn) => {
@@ -881,6 +993,14 @@ els.btnCopyPrompt.addEventListener("click", async () => {
       ? "Prompt berhasil disalin! Tempel di Gemini AI."
       : `Prompt Putaran ${state.iterStep + 1} disalin!`;
     showToast(label);
+    if (typeof window.logGeneratorUsage === "function") {
+      window.logGeneratorUsage("copy_prompt", {
+        generatorType: getDisplayGenTitle(),
+        stageGrade: getDisplayStageAndGrade(),
+        subject: getDisplaySubjectName(),
+        topic: els.topicInput.value.trim() || "Tanpa Judul"
+      });
+    }
   } else {
     showToast("Gagal menyalin otomatis. Silakan blok teks dan tekan Ctrl+C.");
   }
@@ -908,7 +1028,8 @@ els.btnSaveHistory.addEventListener("click", () => {
 });
 
 els.btnDownloadTxt.addEventListener("click", () => {
-  const topicSlug = (els.topicInput.value.trim() || "prompt-media")
+  const topicText = els.topicInput.value.trim() || "prompt-media";
+  const topicSlug = topicText
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
@@ -922,6 +1043,14 @@ els.btnDownloadTxt.addEventListener("click", () => {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
   showToast("Berkas .txt berhasil diunduh.");
+  if (typeof window.logGeneratorUsage === "function") {
+    window.logGeneratorUsage("download_txt", {
+      generatorType: getDisplayGenTitle(),
+      stageGrade: getDisplayStageAndGrade(),
+      subject: getDisplaySubjectName(),
+      topic: topicText
+    });
+  }
 });
 
 els.btnLoadPreset.addEventListener("click", loadPresetForCurrentSubject);
@@ -934,11 +1063,15 @@ els.btnResetForm.addEventListener("click", () => {
   els.customSubjectInput.value = "";
   els.topicInput.value = "";
   els.objectiveInput.value = "";
+  els.customContentInput.value = "";
   els.customMechanicInput.value = "";
   els.mechanicDetail.value = "";
   els.customSubOptionInput.value = "";
   els.misconceptionInput.value = "";
   els.customFeatureInput.value = "";
+  state.themeManuallySet = false;
+  state.layoutIndex = 0;
+  renderThemes();
   updateAll();
   showToast("Formulir dikosongkan.");
 });
