@@ -1,5 +1,5 @@
 /* =========================================================================
-   DATA REFERENSI: JENIS GENERATOR, JENJANG, MAPEL INDIVIDUAL, & OPSI MANUAL
+   DATA REFERENSI: JENIS GENERATOR, JENJANG, MAPEL INDIVIDUAL, & OPSI MANUAL 
    ========================================================================= */
 
 const GENERATOR_TYPES = {
