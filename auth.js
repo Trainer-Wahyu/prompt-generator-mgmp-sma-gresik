@@ -1,5 +1,5 @@
 /* =========================================================================
-   GERBANG AUTENTIKASI, REGISTRASI PENGGUNA, DETEKSI LOKASI, & DEVICE LOCK
+   GERBANG AUTENTIKASI, REGISTRASI PENGGUNA, DETEKSI LOKASI, & DEVICE LOCK 
    ========================================================================= */
 
 const AUTH_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW0Sz6uvWY-CQLUfB_HMoHsJ0-v1631gYI3m-SyidIWw_eB6WPn6zm0VWLZ7DRMLbRtA/exec";
