@@ -273,7 +273,16 @@ const STAGE_DATA = {
       { id: "sd5", label: "Kelas 5 (Fase C)", profile: "sd_tinggi" },
       { id: "sd6", label: "Kelas 6 (Fase C)", profile: "sd_tinggi" }
     ],
-    subjects: ["matematika", "bahasa_indonesia", "ipas", "pendidikan_pancasila", "pendidikan_agama", "bahasa_inggris", "seni_budaya", "pjok"]
+    subjects: [
+      "matematika",
+      "bahasa_indonesia",
+      "ipas",
+      "pendidikan_pancasila",
+      "pendidikan_agama",
+      "bahasa_inggris",
+      "seni_budaya",
+      "pjok"
+    ]
   },
   smp: {
     short: "SMP",
@@ -283,7 +292,18 @@ const STAGE_DATA = {
       { id: "smp8", label: "Kelas 8 (Fase D)", profile: "smp" },
       { id: "smp9", label: "Kelas 9 (Fase D)", profile: "smp" }
     ],
-    subjects: ["matematika", "ipa", "ips", "bahasa_indonesia", "bahasa_inggris", "informatika", "pendidikan_pancasila", "pendidikan_agama", "seni_budaya", "pjok"]
+    subjects: [
+      "matematika",
+      "ipa",
+      "ips",
+      "bahasa_indonesia",
+      "bahasa_inggris",
+      "informatika",
+      "pendidikan_pancasila",
+      "pendidikan_agama",
+      "seni_budaya",
+      "pjok"
+    ]
   },
   sma: {
     short: "SMA",
@@ -293,7 +313,23 @@ const STAGE_DATA = {
       { id: "sma11", label: "Kelas 11 (Fase F)", profile: "sma" },
       { id: "sma12", label: "Kelas 12 (Fase F)", profile: "sma" }
     ],
-    subjects: ["matematika", "fisika", "kimia", "biologi", "ekonomi", "geografi", "sejarah", "sosiologi", "bahasa_indonesia", "bahasa_inggris", "informatika", "pendidikan_pancasila", "pendidikan_agama", "seni_budaya", "pjok"]
+    subjects: [
+      "matematika",
+      "fisika",
+      "kimia",
+      "biologi",
+      "ekonomi",
+      "geografi",
+      "sejarah",
+      "sosiologi",
+      "bahasa_indonesia",
+      "bahasa_inggris",
+      "informatika",
+      "pendidikan_pancasila",
+      "pendidikan_agama",
+      "seni_budaya",
+      "pjok"
+    ]
   },
   smk: {
     short: "SMK",
@@ -303,7 +339,19 @@ const STAGE_DATA = {
       { id: "smk11", label: "Kelas 11 (Fase F)", profile: "smk" },
       { id: "smk12", label: "Kelas 12 (Fase F)", profile: "smk" }
     ],
-    subjects: ["kejuruan_smk", "matematika", "projek_ipas", "informatika", "bahasa_indonesia", "bahasa_inggris", "sejarah", "pendidikan_pancasila", "pendidikan_agama", "seni_budaya", "pjok"]
+    subjects: [
+      "kejuruan_smk",
+      "matematika",
+      "projek_ipas",
+      "informatika",
+      "bahasa_indonesia",
+      "bahasa_inggris",
+      "sejarah",
+      "pendidikan_pancasila",
+      "pendidikan_agama",
+      "seni_budaya",
+      "pjok"
+    ]
   },
   lainnya: {
     short: "Lainnya",
@@ -314,18 +362,51 @@ const STAGE_DATA = {
       { id: "pt", label: "Perguruan Tinggi", profile: "sma" },
       { id: "umum", label: "Umum / Pelatihan", profile: "umum_manual" }
     ],
-    subjects: ["matematika", "bahasa_indonesia", "bahasa_inggris", "ipa", "ips", "informatika", "pendidikan_pancasila", "pendidikan_agama", "seni_budaya", "pjok"]
+    subjects: [
+      "matematika",
+      "bahasa_indonesia",
+      "bahasa_inggris",
+      "ipa",
+      "ips",
+      "informatika",
+      "pendidikan_pancasila",
+      "pendidikan_agama",
+      "seni_budaya",
+      "pjok"
+    ]
   }
 };
 
 const SUBJECT_CATALOG = {
   matematika: {
-    code: "MTK", name: "Matematika", sub: "Bilangan, Aljabar, Geometri",
+    code: "MTK",
+    name: "Matematika",
+    sub: "Bilangan, Aljabar, Geometri",
     interactivities: [
-      { id: "manipulatif", label: "Manipulatif Digital (Drag & Drop)", desc: "Balok pecahan, ubin aljabar, atau keping nilai tempat otomatis.", spec: "Bangun manipulatif digital berbasis drag-and-drop (balok pecahan, ubin aljabar, atau keping bilangan) yang otomatis menghitung dan menampilkan representasi matematisnya secara real-time." },
-      { id: "slider_grafik", label: "Penggeser Parameter & Grafik", desc: "Slider koefisien yang langsung mengubah bentuk kurva/garis pada koordinat.", spec: "Sediakan kanvas sistem koordinat Kartesius interaktif yang terhubung dengan slider parameter (koefisien, gradien, atau konstanta) sehingga perubahan nilai langsung memperbarui bentuk grafik dan persamaannya." },
-      { id: "geometri", label: "Geometri Eksploratif", desc: "Titik sudut yang dapat ditarik bebas atau jaring-jaring bangun ruang buka-tutup.", spec: "Sediakan bangun geometri interaktif (SVG/Canvas) dengan titik sudut yang dapat ditarik bebas atau kontrol buka-tutup jaring-jaring bangun ruang, lengkap dengan pengukuran sisi, sudut, luas, atau volume." },
-      { id: "scaffolded", label: "Latihan Prosedural Bertahap", desc: "Penyelesaian langkah demi langkah dengan bantuan visual otomatis.", spec: "Sediakan papan pemecahan masalah bertahap (step-by-step solver) yang memvalidasi setiap langkah perhitungan siswa dan menampilkan bantuan visual spesifik saat keliru." }
+      {
+        id: "manipulatif",
+        label: "Manipulatif Digital (Drag & Drop)",
+        desc: "Balok pecahan, ubin aljabar, atau keping nilai tempat yang menghitung otomatis.",
+        spec: "Bangun manipulatif digital berbasis drag-and-drop (balok pecahan, ubin aljabar, atau keping bilangan) di mana setiap penempatan objek otomatis menghitung dan menampilkan representasi matematisnya secara real-time."
+      },
+      {
+        id: "slider_grafik",
+        label: "Penggeser Parameter & Grafik",
+        desc: "Slider koefisien yang langsung mengubah bentuk kurva/garis pada koordinat.",
+        spec: "Sediakan kanvas sistem koordinat Kartesius interaktif yang terhubung dengan slider parameter (koefisien, gradien, atau konstanta) sehingga perubahan nilai langsung memperbarui bentuk grafik dan persamaannya secara mulus."
+      },
+      {
+        id: "geometri",
+        label: "Geometri Eksploratif",
+        desc: "Titik sudut yang dapat ditarik bebas atau jaring-jaring bangun ruang buka-tutup.",
+        spec: "Sediakan bangun geometri interaktif (SVG/Canvas) dengan titik sudut yang dapat ditarik bebas atau kontrol buka-tutup jaring-jaring bangun ruang, lengkap dengan pengukuran sisi, sudut, luas, atau volume secara dinamis."
+      },
+      {
+        id: "scaffolded",
+        label: "Latihan Prosedural Bertahap",
+        desc: "Penyelesaian langkah demi langkah dengan bantuan visual otomatis.",
+        spec: "Sediakan papan pemecahan masalah bertahap (step-by-step solver) yang memvalidasi setiap langkah perhitungan siswa secara terpisah dan menampilkan bantuan visual spesifik saat keliru."
+      }
     ],
     preset: {
       topic: "Pecahan Senilai dan Operasi Pecahan",
@@ -334,262 +415,560 @@ const SUBJECT_CATALOG = {
       misconception: "Semakin besar angka penyebut, ukuran tiap potongan justru semakin kecil; penjumlahan pecahan tidak boleh langsung menjumlahkan penyebutnya."
     }
   },
+
   bahasa_indonesia: {
-    code: "BIN", name: "Bahasa Indonesia", sub: "Literasi, Struktur, Teks",
+    code: "BIN",
+    name: "Bahasa Indonesia",
+    sub: "Literasi, Struktur, Teks",
     interactivities: [
-      { id: "sintaksis", label: "Penyusun Struktur Kalimat (S-P-O-K)", desc: "Kartu kata berkode warna untuk menyusun kalimat efektif atau aktif-pasif.", spec: "Bangun papan penyusun kalimat menggunakan kartu kata berkode warna berdasarkan fungsi kalimat (Subjek, Predikat, Objek, Keterangan) yang dapat disusun ulang disertai validasi kaidah bahasa Indonesia." },
-      { id: "bedah_teks", label: "Bedah Struktur Teks & Ide Pokok", desc: "Sorot bagian paragraf untuk mengidentifikasi struktur teks dan kata baku.", spec: "Tampilkan teks bacaan interaktif di mana siswa dapat menyorot atau mengklik kalimat untuk memetakan struktur teks serta mengecek arti kosakata baku." },
-      { id: "dialog_bahasa", label: "Simulasi Dialog & Negosiasi", desc: "Percabangan percakapan untuk melatih bahasa santun, wawancara, atau negosiasi.", spec: "Bangun simulasi percakapan interaktif bercabang di mana siswa memilih respons berbahasa Indonesia yang efektif dan santun sesuai konteks." }
+      {
+        id: "sintaksis",
+        label: "Penyusun Struktur Kalimat (S-P-O-K)",
+        desc: "Kartu kata berkode warna untuk menyusun kalimat efektif atau aktif-pasif.",
+        spec: "Bangun papan penyusun kalimat menggunakan kartu kata berkode warna berdasarkan fungsi kalimat (Subjek, Predikat, Objek, Keterangan) yang dapat disusun ulang disertai validasi kaidah bahasa Indonesia secara instan."
+      },
+      {
+        id: "bedah_teks",
+        label: "Bedah Struktur Teks & Ide Pokok",
+        desc: "Sorot bagian paragraf untuk mengidentifikasi struktur teks dan kata baku.",
+        spec: "Tampilkan teks bacaan interaktif di mana siswa dapat menyorot atau mengklik kalimat untuk memetakan struktur teks serta mengecek arti kosakata baku."
+      },
+      {
+        id: "dialog_bahasa",
+        label: "Simulasi Dialog & Negosiasi",
+        desc: "Percabangan percakapan untuk melatih bahasa santun, wawancara, atau negosiasi.",
+        spec: "Bangun simulasi percakapan interaktif bercabang di mana siswa memilih respons berbahasa Indonesia yang efektif dan santun sesuai konteks, lalu melihat reaksi lawan bicara."
+      }
     ],
     preset: {
       topic: "Kalimat Aktif dan Pasif dalam Teks Prosedur",
       objective: "Siswa mampu mengubah kalimat aktif transitif menjadi kalimat pasif dengan struktur S-P-O dan imbuhan yang tepat.",
-      detail: "Sediakan kartu kata berkode warna (Subjek=Biru, Predikat=Hijau, Objek=Oranye) yang bisa disusun ulang, plus tombol 'Ubah Imbuhan me- / di-'.",
+      detail: "Sediakan kartu kata berkode warna (Subjek=Biru, Predikat=Hijau, Objek=Oranye) yang bisa disusun ulang, plus tombol 'Ubah Imbuhan me- / di-' untuk melihat transformasi posisi kata.",
       misconception: "Hanya kalimat aktif transitif (memiliki objek) yang dapat diubah menjadi kalimat pasif."
     }
   },
+
   bahasa_inggris: {
-    code: "BIG", name: "Bahasa Inggris", sub: "Reading, Grammar, Listening",
+    code: "BIG",
+    name: "Bahasa Inggris",
+    sub: "Reading, Grammar, Listening",
     interactivities: [
-      { id: "reading_tts", label: "Interactive Reading & Pronunciation", desc: "Teks bahasa Inggris klik-per-kalimat dengan TTS pelafalan & glosarium.", spec: "Tampilkan teks bahasa Inggris interaktif di mana setiap kalimat atau kosakata kunci dapat diklik untuk mendengar pelafalan bahasa Inggris (Web Speech API en-US/en-GB) dan melihat terjemahan kontekstual." },
-      { id: "grammar_builder", label: "Sentence & Tenses Builder", desc: "Susun kartu kata untuk melatih tenses, subject-verb agreement, dan struktur.", spec: "Bangun papan penyusun kalimat bahasa Inggris berbasis kartu berkode warna (Subject, Auxiliary, Verb 1/2/3, Time Signal) yang memvalidasi tata bahasa secara instan." },
-      { id: "roleplay_en", label: "Branching Conversation Roleplay", desc: "Simulasi percakapan nyata bercabang dengan tombol dengarkan pelafalan.", spec: "Bangun simulasi dialog bahasa Inggris bercabang dalam konteks kehidupan sehari-hari di mana pilihan respons siswa menentukan kelanjutan percakapan." }
+      {
+        id: "reading_tts",
+        label: "Interactive Reading & Pronunciation",
+        desc: "Teks bahasa Inggris klik-per-kalimat dengan TTS pelafalan & glosarium.",
+        spec: "Tampilkan teks bahasa Inggris interaktif di mana setiap kalimat atau kosakata kunci dapat diklik untuk mendengar pelafalan bahasa Inggris (Web Speech API en-US/en-GB dengan kontrol kecepatan 0.75x/1.0x) dan melihat terjemahan kontekstual."
+      },
+      {
+        id: "grammar_builder",
+        label: "Sentence & Tenses Builder",
+        desc: "Susun kartu kata untuk melatih tenses, subject-verb agreement, dan struktur.",
+        spec: "Bangun papan penyusun kalimat bahasa Inggris berbasis kartu berkode warna (Subject, Auxiliary, Verb 1/2/3, Time Signal) yang memvalidasi tata bahasa dan menampilkan aturan tenses secara instan."
+      },
+      {
+        id: "roleplay_en",
+        label: "Branching Conversation Roleplay",
+        desc: "Simulasi percakapan nyata (asking direction, ordering, interview) bercabang.",
+        spec: "Bangun simulasi dialog bahasa Inggris bercabang dalam konteks kehidupan sehari-hari di mana pilihan respons siswa menentukan kelanjutan percakapan, dilengkapi tombol dengarkan pelafalan."
+      }
     ],
     preset: {
       topic: "Simple Past Tense in Recount Text",
       objective: "Siswa mampu menyusun kalimat positif, negatif, dan interogatif menggunakan Verb 2 dan auxiliary 'did' dengan tepat.",
-      detail: "Sediakan pemilih bentuk kalimat (+ / - / ?), kartu kata acak berkode warna, dan indikator perubahan otomatis antara Verb 2 dan Verb 1 saat memakai 'did'.",
-      misconception: "Setelah kata bantu 'did' atau 'didn't', kata kerja harus kembali ke bentuk dasar (Verb 1)."
+      detail: "Sediakan pemilih bentuk kalimat (+ / - / ?), kartu kata acak berkode warna, dan indikator perubahan otomatis antara Verb 2 (went, ate) dan Verb 1 saat memakai 'did'.",
+      misconception: "Setelah kata bantu 'did' atau 'didn't', kata kerja harus kembali ke bentuk dasar (Verb 1), bukan tetap menggunakan Verb 2."
     }
   },
+
   ipas: {
-    code: "IPAS", name: "IPAS", sub: "Alam & Sosial (SD)",
+    code: "IPAS",
+    name: "IPAS",
+    sub: "Alam & Sosial (SD)",
     interactivities: [
-      { id: "eksperimen_mini", label: "Eksperimen Alam Sederhana", desc: "Simulasi fenomena alam sehari-hari (siklus air, gaya, magnet, tumbuhan).", spec: "Bangun simulasi visual sederhana dan ceria di kanvas/SVG di mana siswa mengubah 1–2 kondisi lingkungan dan langsung melihat perubahan yang terjadi." },
-      { id: "eksplorasi_hotspot", label: "Gambar Interaktif & Titik Info", desc: "Klik bagian tumbuhan, peta daerah, atau panca indra untuk melihat fungsinya.", spec: "Bangun ilustrasi SVG berwarna cerah dengan titik hotspot bernomor yang dapat diklik siswa untuk memunculkan kartu penjelasan singkat." },
-      { id: "klasifikasi_ipas", label: "Papan Sortir & Pengelompokan", desc: "Tarik-lepas objek ke keranjang kategori dengan umpan balik ceria.", spec: "Bangun aktivitas drag-and-drop mengelompokkan kartu gambar vektor ke dalam 2–3 kategori dengan umpan balik ceria dan alasan singkat." }
+      {
+        id: "eksperimen_mini",
+        label: "Eksperimen Alam Sederhana",
+        desc: "Simulasi fenomena alam sehari-hari (siklus air, gaya, magnet, tumbuhan).",
+        spec: "Bangun simulasi visual sederhana dan ceria di kanvas/SVG di mana siswa mengubah 1–2 kondisi lingkungan (cahaya matahari, air, atau posisi magnet) dan langsung melihat perubahan yang terjadi."
+      },
+      {
+        id: "eksplorasi_hotspot",
+        label: "Gambar Interaktif & Titik Info",
+        desc: "Klik bagian tumbuhan, peta daerah, atau panca indra untuk melihat fungsinya.",
+        spec: "Bangun ilustrasi SVG berwarna cerah dengan titik hotspot bernomor yang dapat diklik siswa untuk memunculkan kartu penjelasan singkat beserta suara pembaca teks."
+      },
+      {
+        id: "klasifikasi_ipas",
+        label: "Papan Sortir & Pengelompokan",
+        desc: "Tarik-lepas objek ke keranjang kategori (makhluk hidup, sumber energi, dll.).",
+        spec: "Bangun aktivitas drag-and-drop mengelompokkan kartu gambar vektor ke dalam 2–3 kategori dengan umpan balik ceria dan alasan singkat saat kartu ditempatkan."
+      }
     ],
     preset: {
       topic: "Siklus Air dan Perubahan Wujud di Alam",
       objective: "Siswa mampu mengurutkan tahapan evaporasi, kondensasi, dan presipitasi serta melihat pengaruh panas matahari.",
-      detail: "Tampilkan ilustrasi SVG gunung, laut, awan, dan matahari dengan slider intensitas panas matahari.",
-      misconception: "Awan bukan gas tak terlihat, melainkan kumpulan titik-titik air atau kristal es sangat kecil hasil pengembunan (kondensasi)."
+      detail: "Tampilkan ilustrasi SVG gunung, laut, awan, dan matahari dengan slider intensitas panas matahari; saat panas dinaikkan, animasi uap air, pembentukan awan, dan hujan bergerak lebih cepat.",
+      misconception: "Awan bukan terbuat dari gas tak terlihat, melainkan kumpulan titik-titik air atau kristal es sangat kecil hasil pengembunan (kondensasi)."
     }
   },
+
   projek_ipas: {
-    code: "PIPS", name: "Projek IPAS", sub: "Sains & Sosial Terapan (SMK)",
+    code: "PIPS",
+    name: "Projek IPAS",
+    sub: "Sains & Sosial Terapan (SMK)",
     interactivities: [
-      { id: "simulasi_terapan", label: "Simulasi Energi & Lingkungan Kerja", desc: "Uji efisiensi energi, limbah, atau fenomena fisis dalam konteks industri.", spec: "Bangun simulasi terapan berbasis kanvas/SVG di mana siswa mengatur parameter operasional (efisiensi daya, pengolahan limbah, atau K3) dan mengamati dampaknya." },
-      { id: "studi_kasus_ipas", label: "Analisis Kasus Sosial-Ekonomi", desc: "Simulasi pengambilan keputusan usaha ramah lingkungan dan interaksi sosial.", spec: "Bangun studi kasus interaktif bercabang terkait proyek kewirausahaan/lingkungan di mana siswa menyeimbangkan indikator ekonomi, sosial, dan ekologi." }
+      {
+        id: "simulasi_terapan",
+        label: "Simulasi Energi & Lingkungan Kerja",
+        desc: "Uji efisiensi energi, limbah, atau fenomena fisis dalam konteks industri.",
+        spec: "Bangun simulasi terapan berbasis kanvas/SVG di mana siswa mengatur parameter operasional (efisiensi daya, pengolahan limbah, atau keselamatan kerja) dan mengamati dampaknya pada meteran biaya dan kelestarian lingkungan."
+      },
+      {
+        id: "studi_kasus_ipas",
+        label: "Analisis Kasus Sosial-Ekonomi",
+        desc: "Simulasi pengambilan keputusan usaha ramah lingkungan dan interaksi sosial.",
+        spec: "Bangun studi kasus interaktif bercabang terkait proyek kewirausahaan/lingkungan di mana siswa menyeimbangkan indikator ekonomi, sosial, dan ekologi."
+      }
     ],
     preset: {
       topic: "Konversi Energi dan Efisiensi Daya Listrik Bengkel",
       objective: "Siswa mampu menghitung konsumsi daya peralatan kerja dan merancang strategi penghematan energi listrik.",
-      detail: "Sediakan panel simulasi 4 peralatan listrik dengan sakelar nyala/mati, pengatur jam pemakaian, serta meteran kWh dan estimasi biaya bulanan.",
+      detail: "Sediakan panel simulasi 4 peralatan listrik (lampu LED/pijar, AC, mesin bor, komputer) dengan sakelar nyala/mati, pengatur jam pemakaian, serta meteran kWh dan estimasi biaya bulanan real-time.",
       misconception: "Bedakan satuan daya listrik (Watt) dengan satuan energi listrik terpakai (kWh)."
     }
   },
+
   ipa: {
-    code: "IPA", name: "IPA Terpadu", sub: "Sains Terpadu (SMP)",
+    code: "IPA",
+    name: "IPA Terpadu",
+    sub: "Sains Terpadu (SMP)",
     interactivities: [
-      { id: "lab_smp", label: "Laboratorium Virtual Terpadu", desc: "Atur variabel bebas (suhu, gaya, rangkaian) dan baca alat ukur virtual.", spec: "Bangun simulasi laboratorium virtual di kanvas HTML5 di mana siswa mengatur 2–3 variabel bebas melalui slider/tombol dan membaca alat ukur virtual secara real-time." },
-      { id: "anatomi_smp", label: "Lapisan Struktur & Anatomi", desc: "Kupas lapisan organ tubuh, sel, atau struktur bumi dengan hotspot info.", spec: "Bangun ilustrasi SVG berlapis dengan kontrol transparansi/toggle lapisan serta titik klik (hotspot) yang menampilkan nama bagian dan fungsinya." },
-      { id: "ekosistem_smp", label: "Simulasi Ekosistem & Zat", desc: "Ubah komponen ekosistem atau pencampuran zat dan lihat grafik dampaknya.", spec: "Sediakan kontrol variabel populasi/zat yang menjalankan animasi simulasi disertai grafik perubahan dari waktu ke waktu." }
+      {
+        id: "lab_smp",
+        label: "Laboratorium Virtual Terpadu",
+        desc: "Atur variabel bebas (suhu, gaya, rangkaian) dan baca alat ukur virtual.",
+        spec: "Bangun simulasi laboratorium virtual di kanvas HTML5 di mana siswa mengatur 2–3 variabel bebas melalui slider/tombol dan mengamati fenomena serta pembacaan alat ukur virtual secara real-time."
+      },
+      {
+        id: "anatomi_smp",
+        label: "Lapisan Struktur & Anatomi",
+        desc: "Kupas lapisan organ tubuh, sel, atau struktur bumi dengan hotspot info.",
+        spec: "Bangun ilustrasi SVG berlapis dengan kontrol transparansi/toggle lapisan serta titik klik (hotspot) yang menampilkan nama bagian dan fungsinya."
+      },
+      {
+        id: "ekosistem_smp",
+        label: "Simulasi Ekosistem & Zat",
+        desc: "Ubah komponen ekosistem atau pencampuran zat dan lihat grafik dampaknya.",
+        spec: "Sediakan kontrol variabel populasi/zat yang menjalankan animasi simulasi disertai grafik perubahan dari waktu ke waktu."
+      }
     ],
     preset: {
       topic: "Perubahan Wujud Zat dan Gerak Partikel",
       objective: "Siswa mampu menganalisis hubungan kenaikan suhu terhadap jarak, gaya tarik, dan kecepatan gerak partikel zat padat, cair, dan gas.",
-      detail: "Sediakan wadah partikel di kanvas HTML5, tombol pilihan 3 zat (Air, Besi, Oksigen), dan slider suhu dari -50°C hingga 150°C.",
+      detail: "Sediakan wadah partikel di kanvas HTML5, tombol pilihan 3 zat (Air, Besi, Oksigen), dan slider suhu dari -50°C hingga 150°C disertai label wujud zat dan grafik kurva pemanasan.",
       misconception: "Saat terjadi perubahan wujud (melebur atau mendidih), suhu zat tetap konstan karena kalor digunakan untuk memutus ikatan antarpartikel."
     }
   },
+
   ips: {
-    code: "IPS", name: "IPS Terpadu", sub: "Sejarah, Geografi, Ekonomi (SMP)",
+    code: "IPS",
+    name: "IPS Terpadu",
+    sub: "Sejarah, Geografi, Ekonomi (SMP)",
     interactivities: [
-      { id: "peta_ips", label: "Peta Tematik Interaktif", desc: "Peta vektor dengan toggle lapis data (iklim, penduduk, sumber daya).", spec: "Bangun peta vektor SVG interaktif dengan tombol lapis data (layer switcher) dan wilayah yang dapat diklik untuk menampilkan data spasial." },
-      { id: "timeline_ips", label: "Lini Masa & Interaksi Sosial", desc: "Garis waktu peristiwa sejarah dan simulasi dinamika interaksi masyarakat.", spec: "Bangun lini masa kronologis yang dapat digeser dan difilter, dilengkapi kartu sebab-akibat peristiwa." },
-      { id: "pasar_ips", label: "Simulasi Kegiatan Ekonomi", desc: "Atur produksi, distribusi, dan harga untuk melihat keseimbangan pasar.", spec: "Bangun simulator kegiatan ekonomi dengan penggeser harga/persediaan serta meteran permintaan-penawaran visual." }
+      {
+        id: "peta_ips",
+        label: "Peta Tematik Interaktif",
+        desc: "Peta vektor dengan toggle lapis data (iklim, penduduk, sumber daya).",
+        spec: "Bangun peta vektor SVG interaktif dengan tombol lapis data (layer switcher) dan wilayah yang dapat diklik untuk menampilkan data kependudukan, sumber daya, atau jalur perdagangan."
+      },
+      {
+        id: "timeline_ips",
+        label: "Lini Masa & Interaksi Sosial",
+        desc: "Garis waktu peristiwa sejarah dan simulasi dinamika interaksi masyarakat.",
+        spec: "Bangun lini masa kronologis yang dapat digeser dan difilter, dilengkapi kartu sebab-akibat peristiwa serta studi kasus interaksi sosial."
+      },
+      {
+        id: "pasar_ips",
+        label: "Simulasi Kegiatan Ekonomi",
+        desc: "Atur produksi, distribusi, dan harga untuk melihat keseimbangan pasar.",
+        spec: "Bangun simulator kegiatan ekonomi dengan penggeser harga/persediaan serta meteran permintaan-penawaran visual."
+      }
     ],
     preset: {
       topic: "Kondisi Geografis dan Persebaran Sumber Daya Alam Indonesia",
       objective: "Siswa mampu memetakan potensi sumber daya alam tiap pulau utama Indonesia dan mengaitkannya dengan aktivitas ekonomi penduduk.",
-      detail: "Sediakan peta vektor Indonesia dengan 3 toggle lapisan (Pertambangan, Pertanian/Perkebunan, Kemaritiman) dan klik pulau untuk membuka kartu profil ekonomi.",
+      detail: "Sediakan peta vektor Indonesia dengan 3 toggle lapisan (Pertambangan, Pertanian/Perkebunan, Kemaritiman) dan klik pulau untuk membuka kartu profil ekonomi daerah.",
       misconception: "Persebaran sumber daya alam tidak merata karena dipengaruhi kondisi geologis, jenis tanah, dan iklim tiap wilayah."
     }
   },
+
   fisika: {
-    code: "FIS", name: "Fisika", sub: "Mekanika, Listrik, Gelombang",
+    code: "FIS",
+    name: "Fisika",
+    sub: "Mekanika, Listrik, Gelombang",
     interactivities: [
-      { id: "simulasi_mekanika", label: "Lab Virtual Mekanika & Vektor", desc: "Simulasi gerak, gaya, tumbukan, atau bidang miring lengkap dengan vektor & grafik.", spec: "Bangun simulasi fisika real-time 60fps di kanvas HTML5 dengan panah vektor gaya/kecepatan dinamis, kontrol slider parameter presisi, stopwatch virtual, serta grafik (s-t / v-t)." },
-      { id: "rangkaian_listrik", label: "Simulator Rangkaian & Gelombang", desc: "Atur tegangan, hambatan, frekuensi, atau panjang gelombang dan amati alat ukur.", spec: "Bangun simulator rangkaian listrik atau gelombang/optik berbasis kanvas/SVG dengan pembacaan voltmeter/amperemeter atau osiloskop virtual." }
+      {
+        id: "simulasi_mekanika",
+        label: "Lab Virtual Mekanika & Vektor",
+        desc: "Simulasi gerak, gaya, tumbukan, atau bidang miring lengkap dengan vektor & grafik.",
+        spec: "Bangun simulasi fisika real-time 60fps di kanvas HTML5 dengan panah vektor gaya/kecepatan dinamis, kontrol slider parameter presisi (massa, sudut, gaya gesek, kecepatan awal), stopwatch virtual, serta grafik (s-t / v-t) secara bersamaan."
+      },
+      {
+        id: "rangkaian_listrik",
+        label: "Simulator Rangkaian & Gelombang",
+        desc: "Atur tegangan, hambatan, frekuensi, atau panjang gelombang dan amati alat ukur.",
+        spec: "Bangun simulator rangkaian listrik atau gelombang/optik berbasis kanvas/SVG dengan pembacaan voltmeter/amperemeter atau osiloskop virtual yang langsung berubah mengikuti hukum fisika."
+      }
     ],
     preset: {
       topic: "Gerak Parabola dan Vektor Kecepatan",
       objective: "Siswa mampu menganalisis pengaruh sudut elevasi dan kecepatan awal terhadap tinggi maksimum serta jarak tempuh horizontal.",
-      detail: "Sediakan pelontar proyektil di kanvas, slider kecepatan awal (10–50 m/s), slider sudut elevasi (15°–85°), tombol toggle panah vektor Vx & Vy.",
-      misconception: "Di titik tertinggi lintasan parabola, kecepatan vertikal (Vy) bernilai nol, tetapi kecepatan horizontal (Vx) tetap konstan."
+      detail: "Sediakan pelontar proyektil di kanvas, slider kecepatan awal (10–50 m/s), slider sudut elevasi (15°–85°), tombol toggle panah vektor Vx & Vy, jejak lintasan, dan panel pembacaan H_max, X_max, serta waktu tempuh.",
+      misconception: "Di titik tertinggi lintasan parabola, kecepatan vertikal (Vy) bernilai nol, tetapi kecepatan horizontal (Vx) tetap konstan dan percepatan gravitasi tetap bekerja ke bawah."
     }
   },
+
   kimia: {
-    code: "KIM", name: "Kimia", sub: "Atom, Ikatan, Stoikiometri, Larutan",
+    code: "KIM",
+    name: "Kimia",
+    sub: "Atom, Ikatan, Stoikiometri, Larutan",
     interactivities: [
-      { id: "perakit_molekul", label: "Perakit Atom & Ikatan Kimia", desc: "Susun elektron valensi atau pasangkan atom membentuk ikatan ionik/kovalen.", spec: "Bangun antarmuka interaktif berbasis SVG/Canvas untuk merakit konfigurasi elektron atau memasangkan atom membentuk ikatan ionik/kovalen." },
-      { id: "lab_titrasi", label: "Lab Virtual Larutan, pH & Reaksi", desc: "Simulasi pencampuran pereaksi, titrasi asam-basa, atau kesetimbangan reaksi.", spec: "Bangun simulasi wadah reaksi kimia dengan kontrol konsentrasi, volume, suhu, atau tetesan titran yang langsung mengubah warna indikator larutan dan pH meter digital." }
+      {
+        id: "perakit_molekul",
+        label: "Perakit Atom & Ikatan Kimia",
+        desc: "Susun elektron valensi atau pasangkan atom membentuk ikatan ionik/kovalen.",
+        spec: "Bangun antarmuka interaktif berbasis SVG/Canvas untuk merakit konfigurasi elektron atau memasangkan atom membentuk ikatan ionik/kovalen, lengkap dengan indikator kaidah oktet/duplet dan struktur Lewis."
+      },
+      {
+        id: "lab_titrasi",
+        label: "Lab Virtual Larutan, pH & Reaksi",
+        desc: "Simulasi pencampuran pereaksi, titrasi asam-basa, atau kesetimbangan reaksi.",
+        spec: "Bangun simulasi wadah reaksi kimia dengan kontrol konsentrasi, volume, suhu, atau tetesan titran yang langsung mengubah warna indikator larutan, nilai pH meter digital, dan grafik kurva titrasi."
+      }
     ],
     preset: {
       topic: "Titrasi Asam Kuat dan Basa Kuat serta Kurva pH",
       objective: "Siswa mampu mengamati perubahan pH selama titrasi HCl oleh NaOH dan menentukan titik ekuivalen melalui indikator warna.",
-      detail: "Sediakan buret dan labu Erlenmeyer SVG dengan slider volume NaOH (0–50 mL), pH meter digital, dan grafik kurva pH.",
-      misconception: "Titik ekuivalen adalah saat mol H+ tepat sama dengan mol OH-, sedangkan titik akhir titrasi ditandai perubahan warna indikator."
+      detail: "Sediakan buret dan labu Erlenmeyer SVG dengan tombol tetes/slider volume NaOH (0–50 mL), pilihan indikator (Fenolftalein, Metil Merah), pH meter digital, dan grafik kurva pH terhadap volume titran.",
+      misconception: "Titik ekuivalen adalah saat mol H+ tepat sama dengan mol OH- (pH = 7 untuk asam kuat-basa kuat), sedangkan titik akhir titrasi ditandai oleh perubahan warna indikator."
     }
   },
+
   biologi: {
-    code: "BIO", name: "Biologi", sub: "Sel, Anatomi, Genetika, Ekologi",
+    code: "BIO",
+    name: "Biologi",
+    sub: "Sel, Anatomi, Genetika, Ekologi",
     interactivities: [
-      { id: "lapisan_anatomi", label: "Inspektor Sel & Anatomi Berlapis", desc: "Kupas lapisan organ/sel dengan toggle transparansi dan hotspot fungsi.", spec: "Bangun ilustrasi vektor SVG anatomi organ atau struktur sel berlapis dengan kontrol transparansi, zoom, dan titik hotspot fungsi." },
-      { id: "simulasi_genetika", label: "Simulator Genetika & Proses Hayati", desc: "Persilangan Mendel (Punnett Square), sintesis protein, atau fotosintesis.", spec: "Bangun simulator proses biologis interaktif dengan visualisasi hasil fenotipe atau grafik laju reaksi hayati secara otomatis." }
+      {
+        id: "lapisan_anatomi",
+        label: "Inspektor Sel & Anatomi Berlapis",
+        desc: "Kupas lapisan organ/sel dengan toggle transparansi dan hotspot fungsi.",
+        spec: "Bangun ilustrasi vektor SVG anatomi organ atau struktur sel prokariotik/eukariotik berlapis dengan kontrol transparansi, zoom, dan titik hotspot yang menjelaskan struktur serta mekanisme fisiologisnya."
+      },
+      {
+        id: "simulasi_genetika",
+        label: "Simulator Genetika & Proses Hayati",
+        desc: "Persilangan Mendel (Punnett Square), sintesis protein, atau fotosintesis.",
+        spec: "Bangun simulator proses biologis interaktif (seperti papan persilangan alel, transkripsi-translasi DNA, atau laju fotosintesis terhadap intensitas cahaya/CO2) dengan visualisasi hasil fenotipe/grafik otomatis."
+      }
     ],
     preset: {
       topic: "Persilangan Dihibrid Hukum Mendel II",
       objective: "Siswa mampu menentukan gamet, menyusun diagram Punnett 4x4, dan menganalisis rasio fenotipe 9:3:3:1.",
-      detail: "Sediakan pemilih genotipe induk (BbKk x BbKk), kotak Punnett interaktif dengan ilustrasi biji, serta diagram batang rasio fenotipe.",
-      misconception: "Rasio 9:3:3:1 berlaku untuk persilangan dihibrid antara dua individu heterozigot dengan dominansi penuh tanpa pautan gen."
+      detail: "Sediakan pemilih genotipe induk (misal BbKk x BbKk), generator gamet otomatis, kotak Punnett interaktif yang menampilkan ilustrasi biji (Bulat/Keriput, Kuning/Hijau) saat diklik, serta diagram batang rasio fenotipe.",
+      misconception: "Rasio 9:3:3:1 hanya berlaku untuk persilangan dihibrid antara dua individu heterozigot (BbKk x BbKk) dengan dominansi penuh tanpa pautan gen."
     }
   },
+
   sejarah: {
-    code: "SEJ", name: "Sejarah", sub: "Kronologi, Sumber, Peristiwa",
+    code: "SEJ",
+    name: "Sejarah",
+    sub: "Kronologi, Sumber, Peristiwa",
     interactivities: [
-      { id: "timeline_sejarah", label: "Lini Masa Kronologis Interaktif", desc: "Garis waktu geser dengan filter era, perbandingan peristiwa, dan kausalitas.", spec: "Bangun lini masa (timeline) horizontal interaktif yang dapat digeser dan difilter berdasarkan periode/tema." },
-      { id: "peta_historis", label: "Peta Jalur & Skenario Historis", desc: "Peta rute peristiwa/perdagangan sejarah atau analisis sumber primer.", spec: "Bangun peta vektor SVG rute historis dengan kontrol tahun (time slider) untuk melihat pergeseran wilayah/jalur perdagangan." }
+      {
+        id: "timeline_sejarah",
+        label: "Lini Masa Kronologis Interaktif",
+        desc: "Garis waktu geser dengan filter era, perbandingan peristiwa, dan kausalitas.",
+        spec: "Bangun lini masa (timeline) horizontal interaktif yang dapat digeser dan difilter berdasarkan periode/tema; setiap titik peristiwa membuka kartu detail berisi tanggal, tokoh, latar belakang, serta dampaknya."
+      },
+      {
+        id: "peta_historis",
+        label: "Peta Jalur & Skenario Historis",
+        desc: "Peta rute peristiwa/perdagangan sejarah atau analisis sumber primer.",
+        spec: "Bangun peta vektor SVG rute historis dengan kontrol tahun (time slider) untuk melihat pergeseran wilayah/jalur perdagangan, dilengkapi kartu analisis sumber sejarah."
+      }
     ],
     preset: {
       topic: "Peristiwa Sekitar Proklamasi Kemerdekaan Indonesia 1945",
-      objective: "Siswa mampu menganalisis kronologi peristiwa sejak kekalahan Jepang hingga 17 Agustus 1945.",
-      detail: "Sediakan lini masa interaktif 6–18 Agustus 1945 dengan filter sudut pandang Golongan Tua vs Golongan Muda.",
-      misconception: "Peristiwa Rengasdengklok adalah upaya golongan muda menjauhkan Soekarno-Hatta dari pengaruh Jepang agar segera memproklamasikan kemerdekaan."
+      objective: "Siswa mampu menganalisis kronologi dan keterkaitan sebab-akibat peristiwa sejak kekalahan Jepang hingga 17 Agustus 1945.",
+      detail: "Sediakan lini masa interaktif 6–18 Agustus 1945 (Hiroshima-Nagasaki, Rengasdengklok, Perumusan Teks, Proklamasi, Sidang PPKI) dengan filter sudut pandang Golongan Tua vs Golongan Muda.",
+      misconception: "Peristiwa Rengasdengklok bukan penculikan untuk mencelakai Soekarno-Hatta, melainkan upaya golongan muda menjauhkan mereka dari pengaruh Jepang agar segera memproklamasikan kemerdekaan."
     }
   },
+
   geografi: {
-    code: "GEO", name: "Geografi", sub: "Spasial, Litosfer, Atmosfer, SIG",
+    code: "GEO",
+    name: "Geografi",
+    sub: "Spasial, Litosfer, Atmosfer, SIG",
     interactivities: [
-      { id: "peta_gis", label: "Peta Tematik Berlapis (GIS-Lite)", desc: "Overlay lapisan data spasial (lempeng tektonik, curah hujan, kepadatan).", spec: "Bangun peta vektor SVG bergaya SIG dengan kontrol toggle lapis data (layer overlay), legenda dinamis, dan fitur klik wilayah." },
-      { id: "simulasi_geosfer", label: "Simulasi Fenomena Geosfer", desc: "Simulasi pergerakan lempeng tektonik, siklus batuan, atau dinamika atmosfer.", spec: "Bangun animasi penampang melintang bumi/atmosfer berbasis kanvas/SVG dengan pengatur parameter gerakan." }
+      {
+        id: "peta_gis",
+        label: "Peta Tematik Berlapis (GIS-Lite)",
+        desc: "Overlay lapisan data spasial (lempeng tektonik, curah hujan, kepadatan).",
+        spec: "Bangun peta vektor SVG bergaya SIG (Sistem Informasi Geografis) dengan kontrol toggle lapis data (layer overlay), legenda dinamis, dan fitur klik wilayah untuk membaca profil spasial."
+      },
+      {
+        id: "simulasi_geosfer",
+        label: "Simulasi Fenomena Geosfer",
+        desc: "Simulasi pergerakan lempeng tektonik, siklus batuan, atau dinamika atmosfer.",
+        spec: "Bangun animasi penampang melintang bumi/atmosfer berbasis kanvas/SVG dengan pengatur parameter (arah gerak lempeng, suhu, ketinggian) yang langsung menunjukkan fenomena bentang alam atau cuaca."
+      }
     ],
     preset: {
       topic: "Pergerakan Lempeng Tektonik dan Bentuk Muka Bumi",
-      objective: "Siswa mampu membedakan gerak konvergen, divergen, dan transform serta mengidentifikasi bentang alam hasilnya.",
-      detail: "Sediakan penampang melintang kerak samudra & benua SVG dengan tombol 3 jenis gerak lempeng dan indikator zona subduksi.",
-      misconception: "Gerak lempeng tektonik terjadi karena arus konveksi magma di lapisan astenosfer, bukan karena rotasi bumi semata."
+      objective: "Siswa mampu membedakan gerak konvergen, divergen, dan transform serta mengidentifikasi bentang alam dan potensi bencananya.",
+      detail: "Sediakan penampang melintang kerak samudra & benua SVG, tombol pilihan 3 jenis gerak lempeng, slider kecepatan/waktu (jutaan tahun), dan indikator zona subduksi, palung, atau gunung api.",
+      misconception: "Gerak lempeng tektonik terjadi karena arus konveksi magma di lapisan astenosfer (mantel atas), bukan karena rotasi bumi semata."
     }
   },
+
   ekonomi: {
-    code: "EKO", name: "Ekonomi", sub: "Pasar, Makro, Akuntansi",
+    code: "EKO",
+    name: "Ekonomi",
+    sub: "Pasar, Makro, Akuntansi",
     interactivities: [
-      { id: "kurva_pasar", label: "Simulator Kurva & Keseimbangan Pasar", desc: "Geser variabel harga/pendapatan dan amati pergeseran kurva D-S serta ekuilibrium.", spec: "Bangun grafik kurva ekonomi interaktif di kanvas HTML5 yang terhubung dengan slider faktor harga dan non-harga, otomatis menghitung titik ekuilibrium." },
-      { id: "simulasi_kebijakan", label: "Simulator APBN / Kebijakan / Akuntansi", desc: "Kelola anggaran, suku bunga, atau persamaan dasar akuntansi secara real-time.", spec: "Bangun papan simulasi transaksi keuangan atau kebijakan moneter/fiskal yang langsung memperbarui neraca keseimbangan." }
+      {
+        id: "kurva_pasar",
+        label: "Simulator Kurva & Keseimbangan Pasar",
+        desc: "Geser variabel harga/pendapatan dan amati pergeseran kurva D-S serta ekuilibrium.",
+        spec: "Bangun grafik kurva ekonomi interaktif di kanvas HTML5 yang terhubung dengan slider faktor harga dan non-harga, otomatis menghitung titik keseimbangan, surplus/defisit, dan elastisitas."
+      },
+      {
+        id: "simulasi_kebijakan",
+        label: "Simulator APBN / Kebijakan / Akuntansi",
+        desc: "Kelola anggaran, suku bunga, atau persamaan dasar akuntansi secara real-time.",
+        spec: "Bangun papan simulasi transaksi keuangan atau kebijakan moneter/fiskal di mana setiap input siswa langsung memperbarui neraca keseimbangan (Harta = Utang + Modal) atau meteran inflasi-pertumbuhan."
+      }
     ],
     preset: {
       topic: "Hukum Permintaan, Penawaran, dan Harga Keseimbangan",
       objective: "Siswa mampu menganalisis pergeseran kurva permintaan dan penawaran serta menentukan titik harga keseimbangan pasar.",
-      detail: "Tampilkan grafik kurva D dan S di kanvas dengan slider harga barang, pendapatan konsumen, dan biaya produksi.",
+      detail: "Tampilkan grafik kurva D dan S di kanvas dengan slider harga barang, pendapatan konsumen, dan biaya produksi. Tampilkan status pasar (Surplus, Defisit, Ekuilibrium) secara otomatis.",
       misconception: "Bedakan pergerakan sepanjang kurva (akibat perubahan harga barang itu sendiri) dengan pergeseran seluruh kurva (akibat faktor non-harga)."
     }
   },
+
   sosiologi: {
-    code: "SOS", name: "Sosiologi", sub: "Interaksi, Kelompok, Konflik Sosial",
+    code: "SOS",
+    name: "Sosiologi",
+    sub: "Interaksi, Kelompok, Konflik Sosial",
     interactivities: [
-      { id: "simulasi_sosial", label: "Simulasi Dinamika & Konflik Sosial", desc: "Studi kasus bercabang untuk menganalisis resolusi konflik dan integrasi sosial.", spec: "Bangun simulator studi kasus sosiologis bercabang dengan meteran kohesi sosial dan kesenjangan." },
-      { id: "klasifikasi_sosial", label: "Pemetaan Stratifikasi & Lembaga Sosial", desc: "Klasifikasikan fenomena mobilitas sosial, kelompok sosial, atau penyimpangan.", spec: "Sediakan papan klasifikasi drag-and-drop fenomena sosial aktual ke dalam konsep sosiologi yang tepat." }
+      {
+        id: "simulasi_sosial",
+        label: "Simulasi Dinamika & Konflik Sosial",
+        desc: "Studi kasus bercabang untuk menganalisis resolusi konflik dan integrasi sosial.",
+        spec: "Bangun simulator studi kasus sosiologis bercabang dengan meteran kohesi sosial dan kesenjangan; siswa memilih pendekatan mediasi, arbitrase, atau konsiliasi lalu melihat dampaknya pada masyarakat."
+      },
+      {
+        id: "klasifikasi_sosial",
+        label: "Pemetaan Stratifikasi & Lembaga Sosial",
+        desc: "Klasifikasikan fenomena mobilitas sosial, kelompok sosial, atau penyimpangan.",
+        spec: "Sediakan papan klasifikasi drag-and-drop fenomena sosial aktual ke dalam konsep sosiologi yang tepat, dilengkapi umpan balik analisis teori sosiologis secara ringkas."
+      }
     ],
     preset: {
       topic: "Bentuk-Bentuk Mobilitas Sosial dalam Masyarakat",
-      objective: "Siswa mampu membedakan mobilitas vertikal naik/turun, horizontal, dan antargenerasi melalui analisis kasus.",
-      detail: "Sediakan 8 kartu kisah perjalanan profesi yang dapat diseret ke diagram tangga mobilitas sosial.",
+      objective: "Siswa mampu membedakan mobilitas vertikal naik/turun, horizontal, dan antargenerasi melalui analisis kasus kehidupan.",
+      detail: "Sediakan 8 kartu kisah perjalanan profesi/status sosial yang dapat diseret ke diagram tangga mobilitas sosial, lengkap dengan indikator faktor pendorong dan penghambatnya.",
       misconception: "Pindah pekerjaan ke jabatan setara di tempat lain termasuk mobilitas horizontal, bukan mobilitas vertikal."
     }
   },
+
   informatika: {
-    code: "INF", name: "Informatika", sub: "Algoritma, Logika, Jaringan, Data",
+    code: "INF",
+    name: "Informatika",
+    sub: "Algoritma, Logika, Jaringan, Data",
     interactivities: [
-      { id: "algoritma_step", label: "Visualisasi Algoritma & Logika", desc: "Jalankan langkah algoritma/gerbang logika/sorting per tahap (step-by-step).", spec: "Bangun simulator eksekusi algoritma (sorting, flowchart, atau gerbang logika) dengan tombol 'Jalankan per Langkah (Step)' yang menyorot blok aktif." },
-      { id: "simulasi_jaringan", label: "Simulator Jaringan & Representasi Data", desc: "Konversi biner-desimal, topologi jaringan, atau simulasi paket data.", spec: "Bangun papan simulasi interaktif (sakelar bit biner 8-bit, pengiriman paket IP antar-node, atau enkripsi sederhana)." }
+      {
+        id: "algoritma_step",
+        label: "Visualisasi Algoritma & Logika",
+        desc: "Jalankan langkah algoritma/gerbang logika/sorting per tahap (step-by-step).",
+        spec: "Bangun simulator eksekusi algoritma (sorting, flowchart, atau gerbang logika) dengan tombol 'Jalankan per Langkah (Step)' yang menyorot blok aktif, alur sinyal, serta perubahan isi variabel secara real-time."
+      },
+      {
+        id: "simulasi_jaringan",
+        label: "Simulator Jaringan & Representasi Data",
+        desc: "Konversi biner-desimal, topologi jaringan, atau simulasi paket data.",
+        spec: "Bangun papan simulasi interaktif (misal sakelar bit biner 8-bit, pengiriman paket IP antar-node, atau enkripsi sederhana) dengan umpan balik status sistem langsung."
+      }
     ],
     preset: {
       topic: "Gerbang Logika Dasar (AND, OR, NOT) & Tabel Kebenaran",
       objective: "Siswa mampu menguji kombinasi input biner (0 dan 1) pada gerbang logika dan memverifikasi outputnya.",
-      detail: "Sediakan 2 sakelar input biner (0/1), pemilih gerbang logika SVG, jalur kabel menyala, lampu output, serta tabel kebenaran dinamis.",
+      detail: "Sediakan 2 sakelar input biner (0/1), pemilih gerbang logika SVG, jalur kabel yang menyala saat bernilai 1, lampu output, serta tabel kebenaran yang otomatis menyorot baris aktif.",
       misconception: "Gerbang OR menghasilkan output 1 meskipun kedua input bernilai 1 (berbeda dengan gerbang XOR)."
     }
   },
+
   pendidikan_pancasila: {
-    code: "PP", name: "Pendidikan Pancasila", sub: "Norma, Hukum, UUD, Kewarganegaraan",
+    code: "PP",
+    name: "Pendidikan Pancasila",
+    sub: "Norma, Hukum, UUD, Kewarganegaraan",
     interactivities: [
-      { id: "dilema_etika", label: "Simulasi Dilema Etika Bercabang", desc: "Studi kasus nyata dengan pilihan tindakan dan refleksi nilai Pancasila.", spec: "Bangun skenario studi kasus bercabang dalam konteks sekolah/masyarakat; setiap pilihan menampilkan konsekuensi sosial-hukum dan nilai Pancasila." },
-      { id: "hierarki_hukum", label: "Peta Hierarki Peraturan & Lembaga", desc: "Diagram piramida tata urutan peraturan atau hubungan antar-lembaga negara.", spec: "Bangun diagram struktural/piramida interaktif yang dapat diklik tiap tingkatannya untuk melihat dasar hukum dan wewenangnya." },
-      { id: "klasifikasi_norma", label: "Papan Klasifikasi Norma & Hak-Kewajiban", desc: "Drag-and-drop kartu perilaku ke kategori norma atau keseimbangan hak-kewajiban.", spec: "Sediakan papan kategorisasi drag-and-drop kartu studi kasus perilaku ke kolom jenis norma atau Hak vs Kewajiban." }
+      {
+        id: "dilema_etika",
+        label: "Simulasi Dilema Etika Bercabang",
+        desc: "Studi kasus nyata dengan pilihan tindakan dan refleksi nilai Pancasila.",
+        spec: "Bangun skenario studi kasus bercabang (choose-your-own-path) dalam konteks sekolah/masyarakat; setiap pilihan menampilkan konsekuensi sosial-hukum serta indikator kesesuaian dengan nilai Pancasila."
+      },
+      {
+        id: "hierarki_hukum",
+        label: "Peta Hierarki Peraturan & Lembaga",
+        desc: "Diagram piramida tata urutan peraturan atau hubungan antar-lembaga negara.",
+        spec: "Bangun diagram struktural/piramida interaktif yang dapat diklik tiap tingkatannya untuk melihat dasar hukum, wewenang, dan contoh nyata penerapannya."
+      },
+      {
+        id: "klasifikasi_norma",
+        label: "Papan Klasifikasi Norma & Hak-Kewajiban",
+        desc: "Drag-and-drop kartu perilaku ke kategori norma atau keseimbangan hak-kewajiban.",
+        spec: "Sediakan papan kategorisasi drag-and-drop kartu studi kasus perilaku ke kolom jenis norma (Agama, Kesusilaan, Kesopanan, Hukum) atau Hak vs Kewajiban dengan umpan balik sanksi dan alasannya."
+      }
     ],
     preset: {
       topic: "Penerapan Norma dalam Kehidupan Bermasyarakat",
       objective: "Siswa mampu membedakan empat macam norma (agama, kesusilaan, kesopanan, hukum) beserta sumber dan sanksinya.",
-      detail: "Sediakan 8 kartu situasi nyata remaja yang dapat diseret ke 4 kolom norma, ditambah 1 skenario dilema etika.",
-      misconception: "Satu perbuatan dapat melanggar lebih dari satu norma sekaligus, namun sanksi tegas yang memaksa dari negara hanya berasal dari norma hukum."
+      detail: "Sediakan 8 kartu situasi nyata remaja yang dapat diseret ke 4 kolom norma, ditambah 1 skenario dilema etika tentang antrean dan aturan lalu lintas.",
+      misconception: "Satu perbuatan (seperti mencuri) dapat melanggar lebih dari satu norma sekaligus, namun sanksi tegas yang memaksa dari negara hanya berasal dari norma hukum."
     }
   },
+
   pendidikan_agama: {
-    code: "AGM", name: "Pendidikan Agama", sub: "Ibadah, Kitab Suci, Akhlak",
+    code: "AGM",
+    name: "Pendidikan Agama",
+    sub: "Ibadah, Kitab Suci, Akhlak",
     interactivities: [
-      { id: "urutan_ibadah", label: "Panduan Tata Cara Ibadah Bertahap", desc: "Simulasi urutan langkah ibadah, penanda rukun/sunah, dan susun urutan.", spec: "Bangun panduan visual bertahap untuk tata cara ibadah dengan tombol navigasi langkah, label pembeda rukun/wajib vs sunah, serta mode susun urutan." },
-      { id: "eksplorator_kitab", label: "Eksplorator Teks Suci & Kaidah Bacaan", desc: "Klik per frasa untuk melihat terjemahan kata, konteks, dan sorotan kaidah bacaan.", spec: "Tampilkan kutipan ayat/teks suci dengan pewarnaan semantik pada kaidah bacaan; saat tiap frasa diklik, tampilkan penjelasan kaidah dan artinya." },
-      { id: "skenario_akhlak", label: "Simulasi Keteladanan Akhlak & Refleksi", desc: "Studi kasus akhlak mulia remaja dan ceklis refleksi pembiasaan privat.", spec: "Bangun skenario pengambilan sikap berakhlak mulia dalam keseharian remaja disertai lembar refleksi diri interaktif." }
+      {
+        id: "urutan_ibadah",
+        label: "Panduan Tata Cara Ibadah Bertahap",
+        desc: "Simulasi urutan langkah ibadah, penanda rukun/sunah, dan susun urutan.",
+        spec: "Bangun panduan visual bertahap (step-by-step sequence) untuk tata cara ibadah dengan tombol navigasi langkah, label pembeda rukun/wajib vs sunah, serta mode tantangan menyusun ulang urutan langkah."
+      },
+      {
+        id: "eksplorator_kitab",
+        label: "Eksplorator Teks Suci & Kaidah Bacaan",
+        desc: "Klik per frasa untuk melihat terjemahan kata, konteks, dan sorotan kaidah bacaan.",
+        spec: "Tampilkan kutipan ayat/teks suci dengan pewarnaan semantik pada kaidah bacaan (misal hukum tajwid); saat tiap frasa diklik, tampilkan penjelasan kaidah, arti per kata, dan pesan moralnya."
+      },
+      {
+        id: "skenario_akhlak",
+        label: "Simulasi Keteladanan Akhlak & Refleksi",
+        desc: "Studi kasus akhlak mulia remaja dan ceklis refleksi pembiasaan privat.",
+        spec: "Bangun skenario pengambilan sikap berakhlak mulia dalam keseharian remaja disertai lembar refleksi diri interaktif yang bersifat privat (hanya di memori sesi tanpa kirim ke server)."
+      }
     ],
     preset: {
       topic: "Ketentuan dan Tata Cara Wudu yang Sah",
       objective: "Siswa mampu mengurutkan rukun wudu secara tertib serta membedakan antara rukun dan sunah wudu.",
-      detail: "Sediakan ilustrasi vektor tiap gerakan wudu dengan label Rukun dan Sunah, lalu acak kartu gerakan pada tahap tantangan.",
-      misconception: "'Tertib' (berurutan) adalah bagian dari rukun wudu, dan membasuh sebagian kepala termasuk rukun sedangkan berkumur termasuk sunah."
+      detail: "Sediakan ilustrasi vektor tiap gerakan wudu dengan label warna berbeda untuk Rukun dan Sunah, lalu pada tahap tantangan acak kartu gerakan agar siswa menyusunnya secara tertib.",
+      misconception: "'Tertib' (berurutan) adalah bagian dari rukun wudu, dan membasuh sebagian kepala termasuk rukun sedangkan berkumur dan membasuh telinga termasuk sunah."
     }
   },
+
   seni_budaya: {
-    code: "SNI", name: "Seni Budaya & Prakarya", sub: "Seni Rupa, Musik, Desain",
+    code: "SNI",
+    name: "Seni Budaya & Prakarya",
+    sub: "Seni Rupa, Musik, Desain",
     interactivities: [
-      { id: "warna_komposisi", label: "Kanvas Warna & Komposisi Visual", desc: "Pencampur warna digital dan panduan grid komposisi (Rule of Thirds).", spec: "Bangun studio warna dan komposisi berbasis kanvas/SVG dengan pencampur warna primer-sekunder-tersier dan pemilih harmoni warna." },
-      { id: "studio_ritme", label: "Studio Ritme & Nada (Web Audio)", desc: "Papan ketuk/bilah nada virtual untuk menyusun pola ritme dan melodi.", spec: "Bangun sequencer ritme atau bilah nada interaktif menggunakan Web Audio API murni." },
-      { id: "inspektor_motif", label: "Inspektor Karya & Motif Beranotasi", desc: "Eksplorasi detail motif budaya/karya seni dengan titik sorotan makna.", spec: "Tampilkan ilustrasi vektor motif budaya/karya seni dengan fitur zoom kontrol serta titik anotasi (hotspot)." }
+      {
+        id: "warna_komposisi",
+        label: "Kanvas Warna & Komposisi Visual",
+        desc: "Pencampur warna digital dan panduan grid komposisi (Rule of Thirds).",
+        spec: "Bangun studio warna dan komposisi berbasis kanvas/SVG dengan pencampur warna primer-sekunder-tersier, pemilih harmoni warna, serta toggle grid panduan komposisi."
+      },
+      {
+        id: "studio_ritme",
+        label: "Studio Ritme & Nada (Web Audio)",
+        desc: "Papan ketuk/bilah nada virtual untuk menyusun pola ritme dan melodi.",
+        spec: "Bangun sequencer ritme atau bilah nada interaktif menggunakan Web Audio API murni agar siswa dapat mengklik ketukan, mengatur tempo (BPM), dan mendengar langsung karya ritmenya."
+      },
+      {
+        id: "inspektor_motif",
+        label: "Inspektor Karya & Motif Beranotasi",
+        desc: "Eksplorasi detail motif budaya/karya seni dengan titik sorotan makna.",
+        spec: "Tampilkan ilustrasi vektor motif budaya/karya seni dengan fitur zoom kontrol serta titik anotasi (hotspot) yang menjelaskan teknik, unsur rupa, dan makna filosofisnya."
+      }
     ],
     preset: {
       topic: "Teori Warna & Harmoni Komposisi Seni Rupa",
       objective: "Siswa mampu membedakan warna primer, sekunder, tersier serta menyusun skema warna komplementer dan analogus.",
-      detail: "Sediakan roda warna interaktif 12 segmen, wadah pencampur 2 warna, dan pratinjau poster mini.",
-      misconception: "Bedakan pencampuran warna pigmen/cat (RYB) pada seni rupa dengan warna cahaya layar (RGB)."
+      detail: "Sediakan roda warna interaktif 12 segmen, wadah pencampur 2 warna, dan pratinjau poster mini yang warnanya langsung berubah mengikuti skema pilihan siswa.",
+      misconception: "Bedakan pencampuran warna pigmen/cat (RYB: Merah-Kuning-Biru) pada seni rupa dengan warna cahaya layar (RGB)."
     }
   },
+
   pjok: {
-    code: "PJK", name: "PJOK", sub: "Olahraga, Taktik, Kesehatan",
+    code: "PJK",
+    name: "PJOK",
+    sub: "Olahraga, Taktik, Kesehatan",
     interactivities: [
-      { id: "papan_taktik", label: "Papan Taktik Lapangan Interaktif", desc: "Geser ikon pemain dan gambar rute pergerakan strategi permainan tim.", spec: "Bangun papan taktik lapangan olahraga berbasis SVG/Canvas dengan ikon pemain yang dapat digeser bebas dan tombol preset formasi." },
-      { id: "fase_gerak", label: "Pemutar Fase Gerakan (Slow-Motion)", desc: "Kontrol frame-by-frame teknik dasar olahraga dengan indikator sudut tubuh.", spec: "Bangun animasi vektor teknik gerak olahraga yang dapat dikontrol dengan slider fase (awalan, pelaksanaan, lanjutan)." },
-      { id: "kalkulator_bugar", label: "Simulasi & Kalkulator Kebugaran", desc: "Hitung IMT, zona detak jantung latihan, dan keseimbangan kalori.", spec: "Bangun simulator kebugaran interaktif dengan meteran visual real-time dan rekomendasi aktivitas fisik aman." }
+      {
+        id: "papan_taktik",
+        label: "Papan Taktik Lapangan Interaktif",
+        desc: "Geser ikon pemain dan gambar rute pergerakan strategi permainan tim.",
+        spec: "Bangun papan taktik lapangan olahraga berbasis SVG/Canvas dengan ikon pemain yang dapat digeser bebas, tombol preset formasi, serta mode menggambar panah arah umpan/pergerakan."
+      },
+      {
+        id: "fase_gerak",
+        label: "Pemutar Fase Gerakan (Slow-Motion)",
+        desc: "Kontrol frame-by-frame teknik dasar olahraga dengan indikator sudut tubuh.",
+        spec: "Bangun animasi vektor teknik gerak olahraga yang dapat dikontrol dengan slider fase (awalan, pelaksanaan, lanjutan) atau slow-motion, lengkap dengan penanda titik tumpu dan sudut sendi."
+      },
+      {
+        id: "kalkulator_bugar",
+        label: "Simulasi & Kalkulator Kebugaran",
+        desc: "Hitung IMT, zona detak jantung latihan, dan keseimbangan kalori.",
+        spec: "Bangun simulator kebugaran interaktif (zona detak jantung latihan, IMT, atau keseimbangan kalori) dengan meteran visual real-time dan rekomendasi aktivitas fisik aman."
+      }
     ],
     preset: {
       topic: "Formasi dan Pola Penyerangan Bola Basket",
       objective: "Siswa mampu memahami peran 5 posisi pemain bola basket dan merancang pola pergerakan dasar saat menyerang.",
-      detail: "Sediakan setengah lapangan basket SVG, 5 pion penyerang (PG, SG, SF, PF, C) dan 5 pion bertahan yang bisa digeser.",
-      misconception: "Pahami aturan area 3 detik (paint area) dan perbedaan peran Point Guard dengan Center."
+      detail: "Sediakan setengah lapangan basket SVG, 5 pion penyerang (PG, SG, SF, PF, C) dan 5 pion bertahan yang bisa digeser, tombol preset formasi (1-2-2 dan 1-3-1), serta animasi jalur operan.",
+      misconception: "Pahami aturan area 3 detik (paint area) dan perbedaan peran Point Guard sebagai pengatur serangan dengan Center di bawah ring."
     }
   },
+
   kejuruan_smk: {
-    code: "KJR", name: "Kejuruan / Produktif", sub: "Konsentrasi Keahlian SMK", isCustomVocational: true,
+    code: "KJR",
+    name: "Kejuruan / Produktif",
+    sub: "Konsentrasi Keahlian SMK",
+    isCustomVocational: true,
     interactivities: [
-      { id: "simulator_sop", label: "Simulator Panel Alat & SOP Kerja", desc: "Simulasi pengoperasian alat/panel/rangkaian sesuai prosedur keselamatan (K3).", spec: "Bangun panel simulator alat/sistem kejuruan berbasis SVG/Canvas di mana siswa mengoperasikan sakelar atau urutan SOP kerja dengan peringatan K3." },
-      { id: "troubleshooting_smk", label: "Misi Diagnosis & Troubleshooting", desc: "Analisis gejala kerusakan dengan alat ukur virtual dan tentukan langkah perbaikan.", spec: "Bangun skenario diagnosis gangguan kerja lapangan di mana siswa memeriksa titik uji dengan alat ukur virtual dan memilih langkah perbaikan." },
-      { id: "kalkulasi_produksi", label: "Kalkulator & Optimasi Produksi/Jasa", desc: "Hitung kebutuhan bahan, HPP, dimensi teknis, atau estimasi kerja real-time.", spec: "Bangun alat simulasi perencanaan kerja vokasi (perhitungan HPP, komposisi bahan, atau toleransi ukur) secara real-time." }
+      {
+        id: "simulator_sop",
+        label: "Simulator Panel Alat & SOP Kerja",
+        desc: "Simulasi pengoperasian alat/panel/rangkaian sesuai prosedur keselamatan (K3).",
+        spec: "Bangun panel simulator alat/sistem kejuruan berbasis SVG/Canvas di mana siswa mengoperasikan sakelar, menyambungkan komponen, atau menjalankan urutan SOP kerja dengan indikator status alat dan peringatan K3 jika urutan salah."
+      },
+      {
+        id: "troubleshooting_smk",
+        label: "Misi Diagnosis & Troubleshooting",
+        desc: "Analisis gejala kerusakan dengan alat ukur virtual dan tentukan langkah perbaikan.",
+        spec: "Bangun skenario diagnosis gangguan kerja lapangan (troubleshooting) di mana siswa memeriksa titik uji dengan alat ukur virtual, mengidentifikasi komponen rusak, dan memilih tindakan perbaikan paling efisien."
+      },
+      {
+        id: "kalkulasi_produksi",
+        label: "Kalkulator & Optimasi Produksi/Jasa",
+        desc: "Hitung kebutuhan bahan, HPP, dimensi teknis, atau estimasi kerja real-time.",
+        spec: "Bangun alat simulasi perencanaan kerja vokasi (perhitungan HPP, komposisi bahan, toleransi ukur, atau penjadwalan produksi) dengan grafik/indikator kelayakan hasil secara real-time."
+      }
     ],
     preset: {
       customName: "Teknik Jaringan Komputer & Telekomunikasi (TJKT)",
       topic: "Pengalamatan IPv4 dan Subnetting Jaringan Lokal",
       objective: "Siswa mampu menentukan Network ID, Broadcast ID, dan rentang IP Host valid pada prefix /24 hingga /28.",
-      detail: "Sediakan 4 komputer klien dan 1 router SVG, slider prefix CIDR (/24–/28), kalkulator biner 32-bit, serta tombol 'Uji Ping'.",
-      misconception: "Alamat Network ID (pertama) dan Broadcast ID (terakhir) tidak boleh digunakan sebagai alamat IP perangkat host."
+      detail: "Sediakan 4 komputer klien dan 1 router SVG, input/slider prefix CIDR (/24–/28), kalkulator biner visual 32-bit, serta tombol 'Uji Ping' yang menunjukkan koneksi berhasil atau gagal antar-perangkat.",
+      misconception: "Alamat Network ID (pertama) dan Broadcast ID (terakhir) dalam satu subnet tidak boleh digunakan sebagai alamat IP perangkat host/komputer."
     }
   }
 };
