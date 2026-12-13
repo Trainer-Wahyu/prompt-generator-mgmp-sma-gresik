@@ -1,5 +1,5 @@
 /* =========================================================================
-   GERBANG AUTENTIKASI, REGISTRASI PENGGUNA, DETEKSI LOKASI, & DEVICE LOCK 
+   GERBANG AUTENTIKASI, REGISTRASI PENGGUNA, DETEKSI LOKASI, & LOG ANALITIK
    ========================================================================= */
 
 const AUTH_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW0Sz6uvWY-CQLUfB_HMoHsJ0-v1631gYI3m-SyidIWw_eB6WPn6zm0VWLZ7DRMLbRtA/exec";
@@ -84,6 +84,24 @@ window.PROTECTED_ENGINE = null;
       return { ok: false, message: "Gagal terhubung ke server autentikasi: " + err.message };
     }
   }
+
+  // Fungsi global ringan untuk mencatat analitik pemakaian ke tab Logs
+  window.logGeneratorUsage = function (actionType, meta) {
+    const token = sessionStorage.getItem(USER_TOKEN_KEY);
+    if (!token || !AUTH_SCRIPT_URL || AUTH_SCRIPT_URL.includes("GANTI_DENGAN_URL")) return;
+    fetch(AUTH_SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "log_usage",
+        token,
+        actionType,
+        generatorType: meta.generatorType || "-",
+        stageGrade: meta.stageGrade || "-",
+        subject: meta.subject || "-",
+        topic: meta.topic || "-"
+      })
+    }).catch(() => {});
+  };
 
   function unlockGenerator(engineData, userInfo) {
     window.PROTECTED_ENGINE = engineData;
