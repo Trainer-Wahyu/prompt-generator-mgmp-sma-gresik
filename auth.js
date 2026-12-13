@@ -70,14 +70,18 @@ window.PROTECTED_ENGINE = null;
   }
 
   async function postAuth(payload) {
+    if (!AUTH_SCRIPT_URL || AUTH_SCRIPT_URL.includes("GANTI_DENGAN_URL")) {
+      return { ok: false, message: "Konfigurasi salah: AUTH_SCRIPT_URL di auth.js belum diisi." };
+    }
     try {
       const response = await fetch(AUTH_SCRIPT_URL, {
         method: "POST",
         body: JSON.stringify(payload)
       });
-      return await response.json();
+      const text = await response.text();
+      return JSON.parse(text);
     } catch (err) {
-      return { ok: false, message: "Gagal terhubung ke server autentikasi." };
+      return { ok: false, message: "Gagal terhubung ke server autentikasi: " + err.message };
     }
   }
 
@@ -110,7 +114,9 @@ window.PROTECTED_ENGINE = null;
       topActions.appendChild(outBtn);
     }
 
-    if (typeof window.updateAll === "function") {
+    if (typeof window.initGeneratorUI === "function") {
+      window.initGeneratorUI();
+    } else if (typeof window.updateAll === "function") {
       window.updateAll();
     }
   }
@@ -132,32 +138,22 @@ window.PROTECTED_ENGINE = null;
 
     const gateMsg = document.getElementById("gateMsg");
 
-    // Switch Tab Masuk <-> Daftar
     tabLogin.addEventListener("click", () => {
       formLogin.style.display = "block";
       formRegister.style.display = "none";
-      tabLogin.style.background = "#fff";
-      tabLogin.style.color = "#4f46e5";
-      tabLogin.style.boxShadow = "0 1px 3px rgba(0,0,0,0.08)";
-      tabRegister.style.background = "transparent";
-      tabRegister.style.color = "#64748b";
-      tabRegister.style.boxShadow = "none";
+      tabLogin.className = "btn btn-sm auth-tab-active";
+      tabRegister.className = "btn btn-sm auth-tab-inactive";
       gateMsg.textContent = "";
     });
 
     tabRegister.addEventListener("click", () => {
       formLogin.style.display = "none";
       formRegister.style.display = "block";
-      tabRegister.style.background = "#fff";
-      tabRegister.style.color = "#4f46e5";
-      tabRegister.style.boxShadow = "0 1px 3px rgba(0,0,0,0.08)";
-      tabLogin.style.background = "transparent";
-      tabLogin.style.color = "#64748b";
-      tabLogin.style.boxShadow = "none";
+      tabRegister.className = "btn btn-sm auth-tab-active";
+      tabLogin.className = "btn btn-sm auth-tab-inactive";
       gateMsg.textContent = "";
     });
 
-    // Cek sesi tersimpan
     const savedToken = sessionStorage.getItem(USER_TOKEN_KEY);
     if (savedToken) {
       gateMsg.style.color = "#475569";
@@ -171,7 +167,6 @@ window.PROTECTED_ENGINE = null;
       gateMsg.textContent = "";
     }
 
-    // Proses Login
     async function handleLoginSubmit() {
       const username = gateUser.value.trim();
       const password = gatePass.value.trim();
@@ -213,7 +208,6 @@ window.PROTECTED_ENGINE = null;
       }
     }
 
-    // Proses Pendaftaran Mandiri
     async function handleRegisterSubmit() {
       const nama = regNama.value.trim();
       const username = regUser.value.trim();
